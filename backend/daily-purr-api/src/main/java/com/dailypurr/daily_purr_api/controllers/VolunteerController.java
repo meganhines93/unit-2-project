@@ -1,7 +1,9 @@
 package com.dailypurr.daily_purr_api.controllers;
 
+import com.dailypurr.daily_purr_api.data.CatData;
 import com.dailypurr.daily_purr_api.data.ReservationData;
 import com.dailypurr.daily_purr_api.data.VolunteerData;
+import com.dailypurr.daily_purr_api.models.Cat;
 import com.dailypurr.daily_purr_api.models.Reservations;
 import com.dailypurr.daily_purr_api.models.Volunteer;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +17,11 @@ public class VolunteerController {
     @GetMapping("")
     public Collection<Volunteer> getAllVolunteers() {
         return VolunteerData.getAll();
+    }
+
+    @GetMapping("/details/{volunteerId}")
+    public Volunteer getVolunteerById(@PathVariable int volunteerId) {
+        return VolunteerData.getById(volunteerId);
     }
 
     @PostMapping("/add")
