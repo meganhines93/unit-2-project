@@ -1,13 +1,19 @@
 package com.dailypurr.daily_purr_api.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
+@Entity
 public class MenuItems {
 
-    private static int nextId;
-
-    private final int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String name;
     private String category;
     private String description;
@@ -16,14 +22,12 @@ public class MenuItems {
     private String available;
 
     public MenuItems(String name, String category, String description, BigDecimal price, String imageURL, String available) {
-        this.id = nextId;
         this.name = name;
         this.category = category;
         this.description = description;
         this.price = price;
         this.imageURL = imageURL;
         this.available = available;
-        nextId++;
     }
 
     public int getId() {

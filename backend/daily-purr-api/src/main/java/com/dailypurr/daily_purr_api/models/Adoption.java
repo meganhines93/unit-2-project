@@ -1,12 +1,18 @@
 package com.dailypurr.daily_purr_api.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.Objects;
 
+@Entity
 public class Adoption {
 
-    private static int nextId = 1;
-
-    private final int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String first_name;
     private String last_name;
     private String email;
@@ -26,7 +32,6 @@ public class Adoption {
     private String additional_comments;
 
     public Adoption(String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String about_your_home, String type_of_home, int cat_id, String why_adopt, String describe_your_lifestyle, String new_cat_life, boolean commitment_entire_life, boolean keep_indoors, String additional_comments) {
-        this.id = nextId;
         this.first_name = first_name;
         this.last_name = last_name;
         this.email = email;
@@ -44,7 +49,6 @@ public class Adoption {
         this.commitment_entire_life = commitment_entire_life;
         this.keep_indoors = keep_indoors;
         this.additional_comments = additional_comments;
-        nextId++;
     }
 
     public int getId() {

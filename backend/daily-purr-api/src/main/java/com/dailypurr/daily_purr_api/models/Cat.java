@@ -1,14 +1,18 @@
 package com.dailypurr.daily_purr_api.models;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 
+@Entity
 public class Cat {
 
-    private static int nextId = 1;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-    private final int id;
     private String name;
     private int age;
     private String color;
@@ -22,8 +26,9 @@ public class Cat {
     private BigDecimal adoption_fee;
     private String adoption_info;
 
+    public Cat() {};
+
     public Cat(String name, int age, String color, String breed, List<String> personality, List<String> good_with, String description, String imageURL, boolean available, String gender, BigDecimal adoption_fee, String adoption_info) {
-        this.id = nextId;
         this.name = name;
         this.age = age;
         this.color = color;
@@ -36,7 +41,6 @@ public class Cat {
         this.gender = gender;
         this.adoption_fee = adoption_fee;
         this.adoption_info = adoption_info;
-        nextId++;
     }
 
     public int getId() {

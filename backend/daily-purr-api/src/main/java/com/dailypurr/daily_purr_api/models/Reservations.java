@@ -1,12 +1,18 @@
 package com.dailypurr.daily_purr_api.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.Objects;
 
+@Entity
 public class Reservations {
 
-    private static int nextId = 1;
-
-    private final int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String first_name;
     private String last_name;
     private String email;
@@ -15,14 +21,12 @@ public class Reservations {
     private int event_id;
 
     public Reservations(String first_name, String last_name, String email, String phone_number, int number_of_guests, int event_id) {
-        this.id = nextId;
         this.first_name = first_name;
         this.last_name = last_name;
         this.email = email;
         this.phone_number = phone_number;
         this.number_of_guests = number_of_guests;
         this.event_id = event_id;
-        nextId++;
     }
 
     public int getId() {

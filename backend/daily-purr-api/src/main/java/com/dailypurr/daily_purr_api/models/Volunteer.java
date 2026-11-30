@@ -1,12 +1,18 @@
 package com.dailypurr.daily_purr_api.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.util.Objects;
 
+@Entity
 public class Volunteer {
 
-    private static int nextId = 1;
-
-    private final int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String first_name;
     private String last_name;
     private String email;
@@ -21,7 +27,6 @@ public class Volunteer {
     private String additional_Information;
 
     public Volunteer(String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String days_available, String time_available, String experience, String additional_Information) {
-        this.id = nextId;
         this.first_name = first_name;
         this.last_name = last_name;
         this.email = email;
@@ -34,7 +39,6 @@ public class Volunteer {
         this.time_available = time_available;
         this.experience = experience;
         this.additional_Information = additional_Information;
-        nextId++;
     }
 
     public int getId() {

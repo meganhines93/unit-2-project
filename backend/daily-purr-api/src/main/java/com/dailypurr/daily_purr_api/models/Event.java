@@ -1,14 +1,20 @@
 package com.dailypurr.daily_purr_api.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Objects;
 
+@Entity
 public class Event {
 
-    private static int nextId = 1;
-
-    private final int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     private String title;
     private LocalDate date;
     private LocalTime time;
@@ -19,7 +25,6 @@ public class Event {
     private String imageURL;
 
     public Event(String title, LocalDate date, LocalTime time, String description, String price, int capacity, String category, String imageURL) {
-        this.id = nextId;
         this.title = title;
         this.date = date;
         this.time = time;
@@ -28,7 +33,6 @@ public class Event {
         this.capacity = capacity;
         this.category = category;
         this.imageURL = imageURL;
-        nextId++;
     }
 
     public int getId() {
