@@ -4,7 +4,12 @@ package com.dailypurr.daily_purr_api.controllers;
 import com.dailypurr.daily_purr_api.models.Adoption;
 import com.dailypurr.daily_purr_api.repositories.AdoptionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Collection;
 import java.util.List;
@@ -18,19 +23,25 @@ public class AdoptionController {
     AdoptionRepository adoptionRepository;
 
     @GetMapping("")
-    public List<?> getAllAdoptions() {
-        return adoptionRepository.findAll();
+    public ResponseEntity<?> getAllAdoptions() {
+        List<Adoption> allAdoptions = adoptionRepository.findAll();
+        return new ResponseEntity<>(allAdoptions, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{adoptionId}")
-    public Adoption getAdoptionById(@PathVariable int adoptionId) {
-        return adoptionRepository.findById(adoptionId).orElse(null);
+    @GetMapping(value="/details/{adoptionId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getAdoptionById(@PathVariable int adoptionId) throws NoResourceFoundException {
+        Adoption adoption = adoptionRepository.findById(adoptionId).orElse(null);
+        if (adoption == null) {
+            String path = "/api/adoption/details/" + adoptionId;
+            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+        } else {
+            return new ResponseEntity<>(adoption, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewAdoption(@RequestParam String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String about_your_home, String type_of_home, int cat_id, String why_adopt, String describe_your_lifestyle, String new_cat_life, boolean commitment_entire_life, boolean keep_indoors, String additional_comments) {
-        Adoption newAdoption = new Adoption(first_name, last_name, email, phone_number, street_address, city, state, zip_code, about_your_home, type_of_home, cat_id, why_adopt, describe_your_lifestyle, new_cat_life, commitment_entire_life, keep_indoors, additional_comments);
-        adoptionRepository.save(newAdoption);
-        return "Adoption form added: " + newAdoption;
+    @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewAdoption(@RequestBody Adoption adoption) {
+        adoptionRepository.save(adoption);
+        return new ResponseEntity<>(adoption,HttpStatus.CREATED);
     }
 }

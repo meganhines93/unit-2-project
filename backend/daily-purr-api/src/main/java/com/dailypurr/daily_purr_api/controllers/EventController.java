@@ -3,7 +3,12 @@ package com.dailypurr.daily_purr_api.controllers;
 import com.dailypurr.daily_purr_api.models.Event;
 import com.dailypurr.daily_purr_api.repositories.EventRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -18,19 +23,25 @@ public class EventController {
     EventRepository eventRepository;
 
     @GetMapping("")
-    public List<?> getAllEvents() {
-        return eventRepository.findAll();
+    public ResponseEntity<?> getAllEvents() {
+        List<Event> allEvents = eventRepository.findAll();
+        return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{eventId}")
-    public Event getEventById(@PathVariable int eventId) {
-        return eventRepository.findById(eventId).orElse(null);
+    @GetMapping(value="/details/{eventId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getEventById(@PathVariable int eventId) throws NoResourceFoundException {
+        Event event = eventRepository.findById(eventId).orElse(null);
+        if (event == null) {
+            String path = "/api/event/details" + eventId;
+            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+        } else {
+            return new ResponseEntity<>(event, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewEvent(@RequestParam String title, LocalDate date, LocalTime time, String description, String price, int capacity, String category, String imageURL) {
-        Event newEvent = new Event(title, date, time, description, price, capacity, category, imageURL);
-        eventRepository.save(newEvent);
-        return "Event has been added: " + newEvent;
+    @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewEvent(@RequestBody Event event){
+        eventRepository.save(event);
+        return new ResponseEntity<>(event, HttpStatus.CREATED);
     }
 }

@@ -3,9 +3,15 @@ package com.dailypurr.daily_purr_api.controllers;
 import com.dailypurr.daily_purr_api.models.Reservations;
 import com.dailypurr.daily_purr_api.repositories.ReservationsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Collection;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -15,19 +21,25 @@ public class ReservationController {
     ReservationsRepository reservationsRepository;
 
     @GetMapping("")
-    public Collection<Reservations> getAllReservations() {
-        return reservationsRepository.findAll();
+    public ResponseEntity<?> getAllReservations() {
+        List<Reservations> allReservations = reservationsRepository.findAll();
+        return new ResponseEntity<>(allReservations, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{reservationId}")
-    public Reservations getReservationById(@PathVariable int reservationId) {
-        return reservationsRepository.findById(reservationId).orElse(null);
+    @GetMapping(value="/details/{reservationId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getReservationById(@PathVariable int reservationId) throws NoResourceFoundException {
+        Reservations reservations = reservationsRepository.findById(reservationId).orElse(null);
+        if (reservations == null) {
+            String path = "/api/reservations/details/" + reservationId;
+            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+        } else {
+            return new ResponseEntity<>(reservations, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewReservation(@RequestParam String first_name, String last_name, String email, String phone_number, int number_of_guests, int event_id) {
-        Reservations newReservation = new Reservations(first_name, last_name, email, phone_number, number_of_guests, event_id);
-        reservationsRepository.save(newReservation);
-        return "Reservation has been submitted: " + newReservation;
+    @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewReservation(@RequestBody Reservations reservations){
+        reservationsRepository.save(reservations);
+        return new ResponseEntity<>(reservations, HttpStatus.CREATED);
     }
 }

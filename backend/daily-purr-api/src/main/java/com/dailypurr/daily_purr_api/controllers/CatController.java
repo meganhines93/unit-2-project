@@ -2,8 +2,14 @@ package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.models.Cat;
 import com.dailypurr.daily_purr_api.repositories.CatRepository;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -17,19 +23,25 @@ public class CatController {
     CatRepository catRepository;
 
     @GetMapping("")
-    public List<?> getAllCats() {
-        return catRepository.findAll();
+    public ResponseEntity<?> getAllCats() {
+        List<Cat> allCats = catRepository.findAll();
+        return new ResponseEntity<>(allCats, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{catId}")
-    public Cat getCatById(@PathVariable int catId) {
-        return catRepository.findById(catId).orElse(null);
+    @GetMapping(value="/details/{catId}", produces=MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getCatById(@PathVariable int catId) throws NoResourceFoundException {
+        Cat cat = catRepository.findById(catId).orElse(null);
+        if (cat == null) {
+            String path = "/api/cat/details/" + catId;
+            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+        } else {
+            return new ResponseEntity<>(cat, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewCat(@RequestParam String name, int age, String color, String breed, @RequestParam("personality") List<String> personality, @RequestParam("good_with") List<String> good_with, String description, String imageURL, boolean available, String gender, BigDecimal adoption_fee, String adoption_info) {
-        Cat newCat = new Cat(name, age, color, breed, personality, good_with, description, imageURL, available, gender, adoption_fee, adoption_info);
-        catRepository.save(newCat);
-        return "New Cat has been added " + newCat;
+    @PostMapping(value="/add", consumes= MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewCat(@RequestBody Cat cat) {
+        catRepository.save(cat);
+        return new ResponseEntity<>(cat, HttpStatus.CREATED);
     }
 }

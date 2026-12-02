@@ -3,7 +3,12 @@ package com.dailypurr.daily_purr_api.controllers;
 import com.dailypurr.daily_purr_api.models.MenuItems;
 import com.dailypurr.daily_purr_api.repositories.MenuItemsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.awt.*;
 import java.math.BigDecimal;
@@ -18,19 +23,26 @@ public class MenuItemController {
     MenuItemsRepository menuItemsRepository;
 
     @GetMapping("")
-    public List<?> getAllMenuItems(){
-        return menuItemsRepository.findAll();
+    public ResponseEntity<?> getAllMenuItems() {
+        List<MenuItems> allMenuItems = menuItemsRepository.findAll();
+        return new ResponseEntity<>(allMenuItems, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{menuitemId}")
-    public MenuItems getMenuitemById(@PathVariable int menuitemId) {
-        return menuItemsRepository.findById(menuitemId).orElse(null);
+    @GetMapping(value="/details/{menuitemId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getMenuitemById(@PathVariable int menuitemId) throws NoResourceFoundException {
+        MenuItems menuitem = menuItemsRepository.findById(menuitemId).orElse(null);
+        if (menuitem == null) {
+            String path = "/api/menuitem/details/" + menuitemId;
+            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+        } else {
+            return new ResponseEntity<>(menuitem, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewMenuItem(@RequestParam String name, String category, String description, BigDecimal price, String imageURL, String available){
-        MenuItems newMenuItem = new MenuItems(name, category, description, price, imageURL, available);
-        menuItemsRepository.save(newMenuItem);
-        return "Menu item has been added: " + newMenuItem;
+    @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewMenuItem(@RequestBody MenuItems menuItem) {
+        menuItemsRepository.save(menuItem);
+        return new ResponseEntity<>(menuItem, HttpStatus.CREATED);
     }
+
 }

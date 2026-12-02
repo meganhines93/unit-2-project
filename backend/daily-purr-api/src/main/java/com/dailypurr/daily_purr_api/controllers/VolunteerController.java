@@ -3,9 +3,15 @@ package com.dailypurr.daily_purr_api.controllers;
 import com.dailypurr.daily_purr_api.models.Volunteer;
 import com.dailypurr.daily_purr_api.repositories.VolunteerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Collection;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/volunteers")
@@ -15,19 +21,25 @@ public class VolunteerController {
     VolunteerRepository volunteerRepository;
 
     @GetMapping("")
-    public Collection<Volunteer> getAllVolunteers() {
-        return volunteerRepository.findAll();
+    public ResponseEntity<?> getAllVolunteers() {
+        List<Volunteer> allVolunteers = volunteerRepository.findAll();
+        return new ResponseEntity<>(allVolunteers, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{volunteerId}")
-    public Volunteer getVolunteerById(@PathVariable int volunteerId) {
-        return volunteerRepository.findById(volunteerId).orElse(null);
+    @GetMapping(value="/details/{volunteerId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getVolunteerById(@PathVariable int volunteerId) throws NoResourceFoundException {
+        Volunteer volunteer = volunteerRepository.findById(volunteerId).orElse(null);
+        if (volunteer == null) {
+            String path = "/api/volunteer/details" + volunteerId;
+            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+        } else {
+            return new ResponseEntity<>(volunteer, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewVolunteer(@RequestParam String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String days_available, String time_available, String experience, String additional_Information) {
-        Volunteer newVolunteer = new Volunteer(first_name, last_name, email, phone_number, street_address, city, state, zip_code, days_available, time_available, experience,additional_Information);
-        volunteerRepository.save(newVolunteer);
-        return "Volunteer Form has been submitted: " + newVolunteer;
+    @PostMapping(value="/add", consumes= MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewVolunteer(@RequestBody Volunteer volunteer){
+        volunteerRepository.save(volunteer);
+        return new ResponseEntity<>(volunteer, HttpStatus.CREATED);
     }
 }
