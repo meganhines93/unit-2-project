@@ -28,7 +28,7 @@ public class CatController {
         return new ResponseEntity<>(allCats, HttpStatus.OK);
     }
 
-    @GetMapping(value="/details/{catId}", produces=MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/details/{catId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getCatById(@PathVariable int catId) throws NoResourceFoundException {
         Cat cat = catRepository.findById(catId).orElse(null);
         if (cat == null) {
@@ -39,9 +39,25 @@ public class CatController {
         }
     }
 
-    @PostMapping(value="/add", consumes= MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewCat(@RequestBody Cat cat) {
         catRepository.save(cat);
         return new ResponseEntity<>(cat, HttpStatus.CREATED);
     }
+
+
+    @DeleteMapping(value = "/delete/{catId}")
+    public ResponseEntity<?> deleteCat(@PathVariable int catId) throws NoResourceFoundException {
+        Cat cat = catRepository.findById(catId).orElse(null);
+        if (cat == null) {
+            String path = "/api/cat/delete/" + catId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+
+    }
+
 }
+
+

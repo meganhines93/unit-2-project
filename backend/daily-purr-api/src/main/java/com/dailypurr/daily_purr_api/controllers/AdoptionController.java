@@ -44,4 +44,15 @@ public class AdoptionController {
         adoptionRepository.save(adoption);
         return new ResponseEntity<>(adoption,HttpStatus.CREATED);
     }
+
+    @DeleteMapping(value="/delete/{adoptionId}")
+    public ResponseEntity<?> deleteAdoption(@PathVariable int adoptionId) throws NoResourceFoundException {
+        Adoption adoption = adoptionRepository.findById(adoptionId).orElse(null);
+        if (adoption == null) {
+            String path = "/api/adoption/delete/" + adoptionId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+    }
 }

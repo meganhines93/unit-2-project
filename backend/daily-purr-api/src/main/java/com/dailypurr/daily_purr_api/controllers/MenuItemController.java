@@ -28,14 +28,14 @@ public class MenuItemController {
         return new ResponseEntity<>(allMenuItems, HttpStatus.OK);
     }
 
-    @GetMapping(value="/details/{menuitemId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getMenuitemById(@PathVariable int menuitemId) throws NoResourceFoundException {
+    @GetMapping(value="/delete/{menuitemId}")
+    public ResponseEntity<?> deleteMenuItems(@PathVariable int menuitemId) throws NoResourceFoundException {
         MenuItems menuitem = menuItemsRepository.findById(menuitemId).orElse(null);
         if (menuitem == null) {
-            String path = "/api/menuitem/details/" + menuitemId;
-            throw new NoResourceFoundException(HttpMethod.GET, path, path);
+            String path = "/api/menuitem/delete/" + menuitemId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
         } else {
-            return new ResponseEntity<>(menuitem, HttpStatus.OK);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
     }
 

@@ -42,4 +42,15 @@ public class ReservationController {
         reservationsRepository.save(reservations);
         return new ResponseEntity<>(reservations, HttpStatus.CREATED);
     }
+
+    @DeleteMapping(value="/delete/{reservationId}")
+    public ResponseEntity<?> deleteReservation(@PathVariable int reservationId) throws NoResourceFoundException {
+        Reservations reservations = reservationsRepository.findById(reservationId).orElse(null);
+        if (reservations == null) {
+            String path = "/api/reservations/delete/" + reservationId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+    }
 }

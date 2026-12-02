@@ -42,4 +42,15 @@ public class VolunteerController {
         volunteerRepository.save(volunteer);
         return new ResponseEntity<>(volunteer, HttpStatus.CREATED);
     }
+
+    @DeleteMapping(value="/delete/{volunteerId}")
+    public ResponseEntity<?> deleteVolunteer(@PathVariable int volunteerId) throws NoResourceFoundException {
+        Volunteer volunteer = volunteerRepository.findById(volunteerId).orElse(null);
+        if (volunteer == null) {
+            String path = "/api/volunteer/delete" + volunteerId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+    }
 }

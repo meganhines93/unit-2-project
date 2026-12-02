@@ -44,4 +44,15 @@ public class EventController {
         eventRepository.save(event);
         return new ResponseEntity<>(event, HttpStatus.CREATED);
     }
+
+    @GetMapping(value="/delete/{eventId}")
+    public ResponseEntity<?> deleteEvent(@PathVariable int eventId) throws NoResourceFoundException {
+        Event event = eventRepository.findById(eventId).orElse(null);
+        if (event == null) {
+            String path = "/api/event/delete" + eventId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+    }
 }
