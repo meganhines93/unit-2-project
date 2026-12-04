@@ -30,6 +30,10 @@ public class MenuItems {
         this.available = available;
     }
 
+    public MenuItems(){
+
+    }
+
     public int getId() {
         return id;
     }

@@ -23,7 +23,7 @@ public class Adoption {
     private String type_of_home;
 
     @ManyToOne
-    @JsonManagedReference
+    @JoinColumn(name = "cat_id")
     private Cat cat_id;
 
     private String why_adopt;
@@ -51,6 +51,10 @@ public class Adoption {
         this.commitment_entire_life = commitment_entire_life;
         this.keep_indoors = keep_indoors;
         this.additional_comments = additional_comments;
+    }
+
+    public Adoption(){
+
     }
 
     public int getId() {

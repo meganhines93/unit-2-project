@@ -35,6 +35,9 @@ public class Event {
         this.imageURL = imageURL;
     }
 
+    public Event(){
+    }
+
     public int getId() {
         return id;
     }

@@ -41,6 +41,10 @@ public class Volunteer {
         this.additional_Information = additional_Information;
     }
 
+    public Volunteer(){
+
+    }
+
     public int getId() {
         return id;
     }

@@ -14,13 +14,17 @@ public class AdoptionDTO {
     String zip_code;
     String about_your_home;
     String type_of_home;
-    Cat cat_id;
+    private int catId;
     String why_adopt;
     String describe_your_lifestyle;
     String new_cat_life;
     boolean commitment_entire_life;
     boolean keep_indoors;
     String additional_comments;
+
+    public AdoptionDTO(){
+
+    }
 
     public AdoptionDTO(String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String about_your_home, String type_of_home, Cat cat_id, String why_adopt, String describe_your_lifestyle, String new_cat_life, boolean commitment_entire_life, boolean keep_indoors, String additional_comments) {
         this.first_name = first_name;
@@ -33,7 +37,7 @@ public class AdoptionDTO {
         this.zip_code = zip_code;
         this.about_your_home = about_your_home;
         this.type_of_home = type_of_home;
-        this.cat_id = cat_id;
+        int catId;
         this.why_adopt = why_adopt;
         this.describe_your_lifestyle = describe_your_lifestyle;
         this.new_cat_life = new_cat_life;
@@ -122,12 +126,12 @@ public class AdoptionDTO {
         this.type_of_home = type_of_home;
     }
 
-    public Cat getCat_id() {
-        return cat_id;
+    public int getCatId() {
+        return catId;
     }
 
-    public void setCat_id(Cat cat_id) {
-        this.cat_id = cat_id;
+    public void setCatId(int catId) {
+        this.catId = catId;
     }
 
     public String getWhy_adopt() {

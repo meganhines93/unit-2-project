@@ -29,6 +29,10 @@ public class Reservations {
         this.event_id = event_id;
     }
 
+    public Reservations(){
+
+    }
+
     public int getId() {
         return id;
     }

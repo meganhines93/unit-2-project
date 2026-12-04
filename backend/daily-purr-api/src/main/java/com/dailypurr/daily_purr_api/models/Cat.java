@@ -1,20 +1,19 @@
 package com.dailypurr.daily_purr_api.models;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 public class Cat {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonProperty("id")
     private int id;
 
     private String name;
@@ -31,9 +30,9 @@ public class Cat {
     private BigDecimal adoption_fee;
     private String adoption_info;
 
-    @OneToMany(mappedBy = "cat_Id")
-    @JsonBackReference
-    private final List<Cat> cats = new ArrayList<>();
+    @OneToMany(mappedBy = "cat_id")
+    @JsonIgnore
+    private List<Adoption> adoptions = new ArrayList<>();
 
     public Cat(String name, int age, String color, String breed, List<String> personality, List<String> good_with, String description, String imageURL, boolean available, String gender, BigDecimal adoption_fee, String adoption_info) {
         this.name = name;
@@ -48,6 +47,10 @@ public class Cat {
         this.gender = gender;
         this.adoption_fee = adoption_fee;
         this.adoption_info = adoption_info;
+    }
+
+    public Cat(){
+
     }
 
     public int getId() {
