@@ -1,5 +1,6 @@
 package com.dailypurr.daily_purr_api.controllers;
 
+import com.dailypurr.daily_purr_api.dto.MenuItemDTO;
 import com.dailypurr.daily_purr_api.models.MenuItems;
 import com.dailypurr.daily_purr_api.repositories.MenuItemsRepository;
 import jakarta.validation.Valid;
@@ -40,9 +41,16 @@ public class MenuItemController {
     }
 
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewMenuItem(@Valid @RequestBody MenuItems menuItem) {
-        menuItemsRepository.save(menuItem);
-        return new ResponseEntity<>(menuItem, HttpStatus.CREATED);
+    public ResponseEntity<?> addNewMenuItem(@Valid @RequestBody MenuItemDTO menuItemData) {
+        MenuItems menuItems = new MenuItems(
+                menuItemData.getName(),
+                menuItemData.getCategory(),
+                menuItemData.getDescription(),
+                menuItemData.getPrice(),
+                menuItemData.getImageURL(),
+                menuItemData.getAvailable());
+        menuItemsRepository.save(menuItems);
+        return new ResponseEntity<>(menuItems, HttpStatus.CREATED);
     }
 
 }

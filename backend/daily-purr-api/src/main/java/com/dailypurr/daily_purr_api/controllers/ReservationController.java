@@ -1,5 +1,6 @@
 package com.dailypurr.daily_purr_api.controllers;
 
+import com.dailypurr.daily_purr_api.dto.ReservationDTO;
 import com.dailypurr.daily_purr_api.models.Reservations;
 import com.dailypurr.daily_purr_api.repositories.ReservationsRepository;
 import jakarta.validation.Valid;
@@ -38,7 +39,14 @@ public class ReservationController {
     }
 
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewReservation(@Valid @RequestBody Reservations reservations){
+    public ResponseEntity<?> addNewReservation(@Valid @RequestBody ReservationDTO reservationData){
+        Reservations reservations = new Reservations(
+                reservationData.getFirst_name(),
+                reservationData.getLast_name(),
+                reservationData.getEmail(),
+                reservationData.getPhone_number(),
+                reservationData.getNumber_of_guests(),
+                reservationData.getEvent_id());
         reservationsRepository.save(reservations);
         return new ResponseEntity<>(reservations, HttpStatus.CREATED);
     }
