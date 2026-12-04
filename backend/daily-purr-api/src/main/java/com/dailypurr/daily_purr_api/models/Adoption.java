@@ -1,9 +1,7 @@
 package com.dailypurr.daily_purr_api.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
 
 import java.util.Objects;
 
@@ -23,7 +21,11 @@ public class Adoption {
     private String zip_code;
     private String about_your_home;
     private String type_of_home;
-    private int cat_id;
+
+    @ManyToOne
+    @JsonManagedReference
+    private Cat cat_id;
+
     private String why_adopt;
     private String describe_your_lifestyle;
     private String new_cat_life;
@@ -31,7 +33,7 @@ public class Adoption {
     private boolean keep_indoors;
     private String additional_comments;
 
-    public Adoption(String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String about_your_home, String type_of_home, int cat_id, String why_adopt, String describe_your_lifestyle, String new_cat_life, boolean commitment_entire_life, boolean keep_indoors, String additional_comments) {
+    public Adoption(String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String about_your_home, String type_of_home, Cat cat_id, String why_adopt, String describe_your_lifestyle, String new_cat_life, boolean commitment_entire_life, boolean keep_indoors, String additional_comments) {
         this.first_name = first_name;
         this.last_name = last_name;
         this.email = email;
@@ -135,11 +137,11 @@ public class Adoption {
         this.type_of_home = type_of_home;
     }
 
-    public int getCat_id() {
+    public Cat getCat_id() {
         return cat_id;
     }
 
-    public void setCat_id(int cat_id) {
+    public void setCat_id(Cat cat_id) {
         this.cat_id = cat_id;
     }
 

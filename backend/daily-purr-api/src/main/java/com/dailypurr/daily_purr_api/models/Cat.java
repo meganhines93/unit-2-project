@@ -1,9 +1,12 @@
 package com.dailypurr.daily_purr_api.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -14,10 +17,6 @@ public class Cat {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-
-
-    @NotBlank(message="Name is required.")
-    @Size(min=2, max=40, message="Name must be 2-40 characters long.")
     private String name;
 
     private int age;
@@ -32,7 +31,9 @@ public class Cat {
     private BigDecimal adoption_fee;
     private String adoption_info;
 
-    public Cat() {};
+    @OneToMany(mappedBy = "cat_Id")
+    @JsonBackReference
+    private final List<Cat> cats = new ArrayList<>();
 
     public Cat(String name, int age, String color, String breed, List<String> personality, List<String> good_with, String description, String imageURL, boolean available, String gender, BigDecimal adoption_fee, String adoption_info) {
         this.name = name;
