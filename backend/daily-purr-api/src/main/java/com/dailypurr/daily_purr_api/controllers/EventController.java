@@ -1,5 +1,6 @@
 package com.dailypurr.daily_purr_api.controllers;
 
+import com.dailypurr.daily_purr_api.dto.EventDTO;
 import com.dailypurr.daily_purr_api.models.Event;
 import com.dailypurr.daily_purr_api.repositories.EventRepository;
 import jakarta.validation.Valid;
@@ -37,7 +38,17 @@ public class EventController {
     }
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewEvent(@Valid @RequestBody Event event){
+    public ResponseEntity<?> addNewEvent(@Valid @RequestBody EventDTO eventData){
+        Event event = new Event(
+                eventData.getTitle(),
+                eventData.getDate(),
+                eventData.getTime(),
+                eventData.getDescription(),
+                eventData.getPrice(),
+                eventData.getCapacity(),
+                eventData.getCategory(),
+                eventData.getImageURL()
+        );
         eventRepository.save(event);
         return new ResponseEntity<>(event, HttpStatus.CREATED);
     }

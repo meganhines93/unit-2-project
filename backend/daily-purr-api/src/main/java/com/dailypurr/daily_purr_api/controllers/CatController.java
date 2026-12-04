@@ -1,5 +1,6 @@
 package com.dailypurr.daily_purr_api.controllers;
 
+import com.dailypurr.daily_purr_api.dto.CatDTO;
 import com.dailypurr.daily_purr_api.models.Cat;
 import com.dailypurr.daily_purr_api.repositories.CatRepository;
 import jakarta.validation.Valid;
@@ -37,7 +38,20 @@ public class CatController {
     }
 
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewCat(@Valid @RequestBody Cat cat) {
+    public ResponseEntity<?> addNewCat(@Valid @RequestBody CatDTO catData) {
+        Cat cat = new Cat(
+                catData.getName(),
+                catData.getAge(),
+                catData.getColor(),
+                catData.getBreed(),
+                catData.getPersonality(),
+                catData.getGood_with(),
+                catData.getDescription(),
+                catData.getImageURL(),
+                catData.isAvailable(),
+                catData.getGender(),
+                catData.getAdoption_fee(),
+                catData.getAdoption_info());
         catRepository.save(cat);
         return new ResponseEntity<>(cat, HttpStatus.CREATED);
     }
