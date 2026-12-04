@@ -1,5 +1,7 @@
 package com.dailypurr.daily_purr_api.dto;
 
+import com.dailypurr.daily_purr_api.models.Event;
+
 public class ReservationDTO {
 
     String first_name;
@@ -7,15 +9,15 @@ public class ReservationDTO {
     String email;
     String phone_number;
     int number_of_guests;
-    int event_id;
+    private int event_id;
 
-    public ReservationDTO(String first_name, String last_name, String email, String phone_number, int number_of_guests, int event_id) {
+    public ReservationDTO(String first_name, String last_name, String email, String phone_number, int number_of_guests, Event event_id) {
         this.first_name = first_name;
         this.last_name = last_name;
         this.email = email;
         this.phone_number = phone_number;
         this.number_of_guests = number_of_guests;
-        this.event_id = event_id;
+        int eventId;
     }
 
     public String getFirst_name() {
@@ -58,11 +60,13 @@ public class ReservationDTO {
         this.number_of_guests = number_of_guests;
     }
 
-    public int getEvent_id() {
-        return event_id;
+    private int eventId;
+
+    public int getEventId() {
+        return eventId;
     }
 
-    public void setEvent_id(int event_id) {
-        this.event_id = event_id;
+    public void setEventId(int eventId) {
+        this.eventId = eventId;
     }
 }
