@@ -2,6 +2,7 @@ package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.models.Volunteer;
 import com.dailypurr.daily_purr_api.repositories.VolunteerRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -32,12 +33,13 @@ public class VolunteerController {
             String path = "/api/volunteer/details" + volunteerId;
             throw new NoResourceFoundException(HttpMethod.GET, path, path);
         } else {
+            volunteerRepository.deleteById(volunteerId);
             return new ResponseEntity<>(volunteer, HttpStatus.OK);
         }
     }
 
     @PostMapping(value="/add", consumes= MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewVolunteer(@RequestBody Volunteer volunteer){
+    public ResponseEntity<?> addNewVolunteer(@Valid @RequestBody Volunteer volunteer){
         volunteerRepository.save(volunteer);
         return new ResponseEntity<>(volunteer, HttpStatus.CREATED);
     }

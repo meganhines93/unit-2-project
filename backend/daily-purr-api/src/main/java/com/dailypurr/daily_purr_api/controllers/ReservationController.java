@@ -2,6 +2,7 @@ package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.models.Reservations;
 import com.dailypurr.daily_purr_api.repositories.ReservationsRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -31,12 +32,13 @@ public class ReservationController {
             String path = "/api/reservations/details/" + reservationId;
             throw new NoResourceFoundException(HttpMethod.GET, path, path);
         } else {
+            reservationsRepository.deleteById(reservationId);
             return new ResponseEntity<>(reservations, HttpStatus.OK);
         }
     }
 
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewReservation(@RequestBody Reservations reservations){
+    public ResponseEntity<?> addNewReservation(@Valid @RequestBody Reservations reservations){
         reservationsRepository.save(reservations);
         return new ResponseEntity<>(reservations, HttpStatus.CREATED);
     }

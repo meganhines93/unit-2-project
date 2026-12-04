@@ -3,6 +3,7 @@ package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.models.Adoption;
 import com.dailypurr.daily_purr_api.repositories.AdoptionRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -39,7 +40,7 @@ public class AdoptionController {
     }
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewAdoption(@RequestBody Adoption adoption) {
+    public ResponseEntity<?> addNewAdoption(@Valid @RequestBody Adoption adoption) {
         adoptionRepository.save(adoption);
         return new ResponseEntity<>(adoption,HttpStatus.CREATED);
     }
@@ -51,6 +52,7 @@ public class AdoptionController {
             String path = "/api/adoption/delete/" + adoptionId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
         } else {
+            adoptionRepository.deleteById(adoptionId);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
     }

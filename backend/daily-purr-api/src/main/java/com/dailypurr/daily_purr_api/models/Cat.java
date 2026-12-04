@@ -1,7 +1,8 @@
 package com.dailypurr.daily_purr_api.models;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -13,7 +14,12 @@ public class Cat {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+
+
+    @NotBlank(message="Name is required.")
+    @Size(min=2, max=40, message="Name must be 2-40 characters long.")
     private String name;
+
     private int age;
     private String color;
     private String breed;

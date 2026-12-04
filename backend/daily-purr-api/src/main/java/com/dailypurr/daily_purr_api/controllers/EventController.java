@@ -2,6 +2,7 @@ package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.models.Event;
 import com.dailypurr.daily_purr_api.repositories.EventRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -36,7 +37,7 @@ public class EventController {
     }
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewEvent(@RequestBody Event event){
+    public ResponseEntity<?> addNewEvent(@Valid @RequestBody Event event){
         eventRepository.save(event);
         return new ResponseEntity<>(event, HttpStatus.CREATED);
     }
@@ -48,6 +49,7 @@ public class EventController {
             String path = "/api/event/delete" + eventId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
         } else {
+            eventRepository.deleteById(eventId);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
     }

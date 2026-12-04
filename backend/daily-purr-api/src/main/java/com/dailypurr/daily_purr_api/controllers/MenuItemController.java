@@ -2,6 +2,7 @@ package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.models.MenuItems;
 import com.dailypurr.daily_purr_api.repositories.MenuItemsRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -33,12 +34,13 @@ public class MenuItemController {
             String path = "/api/menuitem/delete/" + menuitemId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
         } else {
+            menuItemsRepository.deleteById(menuitemId);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
     }
 
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewMenuItem(@RequestBody MenuItems menuItem) {
+    public ResponseEntity<?> addNewMenuItem(@Valid @RequestBody MenuItems menuItem) {
         menuItemsRepository.save(menuItem);
         return new ResponseEntity<>(menuItem, HttpStatus.CREATED);
     }
