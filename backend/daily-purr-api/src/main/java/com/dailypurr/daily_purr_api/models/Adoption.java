@@ -33,6 +33,8 @@ public class Adoption {
     private boolean keep_indoors;
     private String additional_comments;
 
+    private String status = "PENDING";
+
     public Adoption(String first_name, String last_name, String email, String phone_number, String street_address, String city, String state, String zip_code, String about_your_home, String type_of_home, Cat cat_id, String why_adopt, String describe_your_lifestyle, String new_cat_life, boolean commitment_entire_life, boolean keep_indoors, String additional_comments) {
         this.first_name = first_name;
         this.last_name = last_name;
@@ -195,6 +197,14 @@ public class Adoption {
 
     public void setAdditional_comments(String additional_comments) {
         this.additional_comments = additional_comments;
+    }
+
+    public String getStatus(){
+        return status;
+    }
+
+    public void setStatus(String status){
+        this.status = status;
     }
 
     @Override

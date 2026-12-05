@@ -1,6 +1,7 @@
 package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.dto.MenuItemDTO;
+import com.dailypurr.daily_purr_api.models.Cat;
 import com.dailypurr.daily_purr_api.models.MenuItems;
 import com.dailypurr.daily_purr_api.repositories.MenuItemsRepository;
 import jakarta.validation.Valid;
@@ -52,5 +53,32 @@ public class MenuItemController {
         menuItemsRepository.save(menuItems);
         return new ResponseEntity<>(menuItems, HttpStatus.CREATED);
     }
+
+    @PutMapping("/update/{menuItemId}")
+    public ResponseEntity<?> updateMenuItem(@PathVariable int menuItemId, @Valid @RequestBody MenuItemDTO menuItemData) {
+        MenuItems menuItem = menuItemsRepository.findById(menuItemId).orElse(null);
+        if (menuItem == null) {
+            return new ResponseEntity<>("Menu item not found", HttpStatus.NOT_FOUND);
+        }
+        menuItem.setName(menuItemData.getName());
+        menuItem.setDescription(menuItemData.getDescription());
+        menuItem.setPrice(menuItemData.getPrice());
+        menuItemsRepository.save(menuItem);
+        return new ResponseEntity<>(menuItem, HttpStatus.OK);
+    }
+
+    @DeleteMapping(value = "/delete/{menuItemId}")
+    public ResponseEntity<?> deleteMenuItem(@PathVariable int menuItemId) throws NoResourceFoundException {
+        MenuItems menuItems = menuItemsRepository.findById(menuItemId).orElse(null);
+        if (menuItems == null) {
+            String path = "/api/menuItem/delete/" + menuItemId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
+        } else {
+            menuItemsRepository.deleteById(menuItemId);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+
+    }
+
 
 }

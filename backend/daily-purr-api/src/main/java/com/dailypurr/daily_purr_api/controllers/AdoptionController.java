@@ -2,8 +2,11 @@ package com.dailypurr.daily_purr_api.controllers;
 
 
 import com.dailypurr.daily_purr_api.dto.AdoptionDTO;
+import com.dailypurr.daily_purr_api.dto.AdoptionStatusDTO;
+import com.dailypurr.daily_purr_api.dto.EventDTO;
 import com.dailypurr.daily_purr_api.models.Adoption;
 import com.dailypurr.daily_purr_api.models.Cat;
+import com.dailypurr.daily_purr_api.models.Event;
 import com.dailypurr.daily_purr_api.repositories.AdoptionRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,6 +72,23 @@ public class AdoptionController {
         );
         adoptionRepository.save(adoption);
         return new ResponseEntity<>(adoption,HttpStatus.CREATED);
+    }
+
+    @PutMapping("/update/{adoptionId}/status")
+    public ResponseEntity<?> updateAdoptionStatus(@PathVariable int adoptionId, @Valid @RequestBody AdoptionStatusDTO statusData){
+        Adoption adoption = adoptionRepository.findById(adoptionId).orElse(null);
+        if (adoption == null){
+            return new ResponseEntity<>("Adoption not found", HttpStatus.NOT_FOUND);
+        }
+        String status = statusData.getStatus();
+        if (!"PENDING".equals(status) && !"Approved".equals(status)&& !"DENIED".equals(status)){
+            return new ResponseEntity<>(
+                    "Status must be PENDING, APPROVED, or DENIED", HttpStatus.BAD_REQUEST
+            );
+        }
+        adoption.setStatus(status);
+        adoptionRepository.save(adoption);
+        return new ResponseEntity<>(adoption, HttpStatus.OK);
     }
 
 

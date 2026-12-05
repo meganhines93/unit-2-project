@@ -53,6 +53,25 @@ public class EventController {
         return new ResponseEntity<>(event, HttpStatus.CREATED);
     }
 
+    @PutMapping("/update/{eventId")
+    public ResponseEntity<?> updateEvent(@PathVariable int eventId, @Valid @RequestBody EventDTO eventData){
+        Event event = eventRepository.findById(eventId).orElse(null);
+        if (event == null){
+            return new ResponseEntity<>("Event not found", HttpStatus.NOT_FOUND);
+        } else {
+            event.setTitle(eventData.getTitle());
+            event.setDate(eventData.getDate());
+            event.setTime(eventData.getTime());
+            event.setDescription(eventData.getDescription());
+            event.setPrice(eventData.getPrice());
+            event.setCapacity(eventData.getCapacity());
+            event.setCategory(eventData.getCategory());
+            event.setImageURL(eventData.getImageURL());
+            eventRepository.save(event);
+            return new ResponseEntity<>(event,HttpStatus.OK);
+        }
+    }
+
     @GetMapping(value="/delete/{eventId}")
     public ResponseEntity<?> deleteEvent(@PathVariable int eventId) throws NoResourceFoundException {
         Event event = eventRepository.findById(eventId).orElse(null);

@@ -1,6 +1,7 @@
 package com.dailypurr.daily_purr_api.dto;
 
 import com.dailypurr.daily_purr_api.models.Event;
+import jakarta.validation.constraints.NotNull;
 
 public class ReservationDTO {
 
@@ -9,6 +10,8 @@ public class ReservationDTO {
     String email;
     String phone_number;
     int number_of_guests;
+
+    @NotNull(message="Event id is required.")
     private int event_id;
 
     public ReservationDTO(String first_name, String last_name, String email, String phone_number, int number_of_guests, Event event_id) {

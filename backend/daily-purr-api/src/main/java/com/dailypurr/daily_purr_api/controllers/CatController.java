@@ -1,7 +1,9 @@
 package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.dto.CatDTO;
+import com.dailypurr.daily_purr_api.dto.EventDTO;
 import com.dailypurr.daily_purr_api.models.Cat;
+import com.dailypurr.daily_purr_api.models.Event;
 import com.dailypurr.daily_purr_api.repositories.CatRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,6 +58,27 @@ public class CatController {
         return new ResponseEntity<>(cat, HttpStatus.CREATED);
     }
 
+    @PutMapping("/update/{catId}")
+    public ResponseEntity<?> updateCat(@PathVariable int catId, @Valid @RequestBody CatDTO catData) {
+        Cat cat = catRepository.findById(catId).orElse(null);
+        if (cat == null) {
+            return new ResponseEntity<>("Cat not found", HttpStatus.NOT_FOUND);
+        }
+        cat.setName(catData.getName());
+        cat.setAge(catData.getAge());
+        cat.setColor(catData.getColor());
+        cat.setBreed(catData.getBreed());
+        cat.setPersonality(catData.getPersonality());
+        cat.setGood_with(catData.getGood_with());
+        cat.setDescription(catData.getDescription());
+        cat.setImageURL(catData.getImageURL());
+        cat.setAvailable(catData.isAvailable());
+        cat.setGender(catData.getGender());
+        cat.setAdoption_fee(catData.getAdoption_fee());
+        cat.setAdoption_info(catData.getAdoption_info());
+        catRepository.save(cat);
+        return new ResponseEntity<>(cat, HttpStatus.OK);
+    }
 
     @DeleteMapping(value = "/delete/{catId}")
     public ResponseEntity<?> deleteCat(@PathVariable int catId) throws NoResourceFoundException {
