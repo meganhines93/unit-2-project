@@ -26,7 +26,7 @@ public class EventController {
         return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
 
-    @GetMapping(value="/details/{eventId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/details/{eventId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getEventById(@PathVariable int eventId) throws NoResourceFoundException {
         Event event = eventRepository.findById(eventId).orElse(null);
         if (event == null) {
@@ -37,8 +37,8 @@ public class EventController {
         }
     }
 
-    @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewEvent(@Valid @RequestBody EventDTO eventData){
+    @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewEvent(@Valid @RequestBody EventDTO eventData) {
         Event event = new Event(
                 eventData.getTitle(),
                 eventData.getDate(),
@@ -51,25 +51,6 @@ public class EventController {
         );
         eventRepository.save(event);
         return new ResponseEntity<>(event, HttpStatus.CREATED);
-    }
-
-    @PutMapping("/update/{eventId")
-    public ResponseEntity<?> updateEvent(@PathVariable int eventId, @Valid @RequestBody EventDTO eventData){
-        Event event = eventRepository.findById(eventId).orElse(null);
-        if (event == null){
-            return new ResponseEntity<>("Event not found", HttpStatus.NOT_FOUND);
-        } else {
-            event.setTitle(eventData.getTitle());
-            event.setDate(eventData.getDate());
-            event.setTime(eventData.getTime());
-            event.setDescription(eventData.getDescription());
-            event.setPrice(eventData.getPrice());
-            event.setCapacity(eventData.getCapacity());
-            event.setCategory(eventData.getCategory());
-            event.setImageURL(eventData.getImageURL());
-            eventRepository.save(event);
-            return new ResponseEntity<>(event,HttpStatus.OK);
-        }
     }
 
     @GetMapping(value="/delete/{eventId}")

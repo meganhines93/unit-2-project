@@ -1,13 +1,14 @@
-import { useState, useEffect } from "react";
+import { use, useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import AdoptionForm from '../../forms/AdoptionForm.jsx';
-import { catData } from '../mockData/catData';
 import CatCard from './Cards/CatCard';
 import Button from '../../forms/input/Button.jsx';
 import Spacer from '../../common/Spacer.jsx';
+import { DataContext } from '../../context/DataContext.jsx';
 
-const MeetTheCats = ({ catsError }) => {
+const MeetTheCats = () => {
     const navigate = useNavigate();
+    const { allCats, catsError } = use(DataContext);
 
     const [ openForm, setOpenForm ] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
@@ -36,11 +37,16 @@ const MeetTheCats = ({ catsError }) => {
         );
     }
 
-    const catsJSX = catData.map((cat) => {
+    if (allCats === null){
+        return<p>Loading cats...</p>
+    } 
+    const availableCats = allCats.filter(cat => cat.available)
+
+    const catsJSX = availableCats.map(cat => {
         return (
             <li className="cat-card-item" key={cat.id}>
                 <CatCard cat={cat} />
-            </li> 
+            </li>
         );
     });
 
@@ -52,7 +58,7 @@ const MeetTheCats = ({ catsError }) => {
             <p>Click on a cat to learn more about them!</p>
             </div>
 
-            {catData.length ? (
+            {availableCats.length > 0? (
                 <ul className="cat-card-container">
                     {catsJSX}
                 </ul>

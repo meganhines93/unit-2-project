@@ -9,7 +9,7 @@ const CatCard = ({ cat }) => {
                 <div className="cat-card">
                     <img
                         className="cat-card-image"
-                        src={cat.imageId}
+                        src={cat.imageURL}
                         alt={'Cat Profile Picture'}
                     />
                     <div className="cat-card-content">
