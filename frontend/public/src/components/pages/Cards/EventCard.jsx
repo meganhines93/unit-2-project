@@ -17,7 +17,7 @@ const EventCard = ({ event }) => {
         <div className="event-card">
             <img
                 className="event-card-image"
-                src={event.imageId}
+                src={event.imageURL}
                 alt={'Cat Event Flyers'}
             />
             <div className="event-card-content">

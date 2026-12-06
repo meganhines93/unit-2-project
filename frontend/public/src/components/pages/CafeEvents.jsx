@@ -1,21 +1,15 @@
 import { useNavigate } from "react-router";
+import { use, useState } from "react";
 import GoBack from '../../common/GoBack.jsx';
 import EventCard from './Cards/EventCard.jsx';
-import { eventData } from '../mockData/eventData.js';
-import { useState } from "react";
+import { DataContext } from '../../context/DataContext.jsx';
 import ErrorPage from "./ErrorPage.jsx";
 
-const CafeEvents = ({ eventsError }) => {
 
+const CafeEvents = () => {
 const navigate = useNavigate();
-
+const { allEvents, eventsError } = use(DataContext);
 const [selectedCategory, setSelectedCategory] = useState("All");
-
-const filteredEvent = selectedCategory === "All"
-    ? eventData
-    : eventData.filter(
-       (item) => item.category === selectedCategory
-    );
 
 const handleGoToHomePage = () => {
         navigate('/');
@@ -29,6 +23,13 @@ const handleGoToHomePage = () => {
             </ErrorPage>
         );
     } else {
+        if (allEvents === null) {
+            return <p>Loading events...</p>
+        }
+        const filteredEvent = selectedCategory === "All"
+            ? allEvents
+            : allEvents.filter(
+            (item) => item.category === selectedCategory);
         return ( 
             <main className="events-page">
                 <h1 className="events-header">UPCOMING EVENTS</h1>

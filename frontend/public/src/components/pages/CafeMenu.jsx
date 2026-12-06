@@ -1,32 +1,35 @@
 import { useNavigate } from "react-router";
 import GoBack from '../../common/GoBack.jsx';
 import MenuCard from './Cards/MenuCard.jsx';
-import { menuData } from '../mockData/menuData.js';
-import { useState } from "react";
+import { DataContext } from '../../context/DataContext.jsx';
+import { use, useState } from "react";
 import ErrorPage from "./ErrorPage.jsx";
 
 
-const CafeMenu = ({ menuError }) => {
+const CafeMenu = () => {
     const navigate = useNavigate();
-
+    const { allMenuItems, menuItemsError } = use(DataContext);
     const [selectedCategory, setSelectedCategory] = useState("Espresso");
 
-    const filteredMenu = menuData.filter(
-        (item) => item.category === selectedCategory
-    );
-
+    
     const handleGoToHomePage = () => {
         navigate('/');
     };
 
-    if (menuError) {
+    if (menuItemsError) {
         return (
             <ErrorPage>
-                <p>{menuError}</p>
+                <p>{menuItemsError}</p>
                 <GoBack text={'Return Home'} handleClick={handleGoToHomePage} />
             </ErrorPage>
         );
     } else {
+        if(allMenuItems === null) {
+            return <p>Loading menu items...</p>
+        }
+        const filteredMenu = allMenuItems.filter(
+        item => item.category === selectedCategory
+    );
         return (
             <main className="menu-page">
                 <h1 className="menu-header">MENU</h1>

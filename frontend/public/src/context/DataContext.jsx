@@ -6,6 +6,13 @@ export function DataContextProvider({ children }){
     const [allCats, setAllCats] = useState(null);
     const [catsError, setCatsError] = useState('');
 
+    const [allEvents, setAllEvents] = useState(null);
+    const [eventsError, setEventsError] = useState('');
+
+    const [allMenuItems, setAllMenuItems] = useState(null);
+    const [menuItemsError, setMenuItemsError] = useState('');
+
+    
     async function fetchCats(){
         setCatsError('');
 
@@ -22,12 +29,56 @@ export function DataContextProvider({ children }){
         }
     }
 
+    async function fetchEvents(){
+        setEventsError('');
+
+        try {
+            const response = await fetch('http://localhost:8080/api/events');
+
+            if (!response.ok){
+                throw new Error('Could not load events.');
+            }
+            const events = await response.json();
+            setAllEvents(events);
+        } catch (error) {
+            setEventsError(error.message);
+        }
+    }
+
+    async function fetchMenuItems(){
+        setMenuItemsError('');
+
+        try {
+            const response = await fetch('http://localhost:8080/api/menuitems');
+
+            if (!response.ok){
+                throw new Error('Could not load menu items.');
+            }
+            const menuItems = await response.json();
+            setAllMenuItems(menuItems);
+        } catch (error) {
+            setMenuItemsError(error.message);
+        }
+    }
+
     useEffect(() =>{
         fetchCats();
+        fetchEvents();
+        fetchMenuItems();
     }, []);
 
     return (
-        <DataContext.Provider value={{ allCats, catsError, fetchCats}}>
+        <DataContext.Provider value={{ 
+            allCats, 
+            catsError, 
+            fetchCats,
+            allEvents, 
+            eventsError, 
+            fetchEvents,
+            allMenuItems, 
+            menuItemsError, 
+            fetchMenuItems
+            }}>
             {children}
         </DataContext.Provider>
 

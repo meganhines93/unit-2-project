@@ -3,7 +3,7 @@ const MenuCard = ({ menu }) => {
         <div className = "menu-card">
             <img
                 className="menu-card-image"
-                src={menu.imageId}
+                src={menu.imageURL}
                 alt={'Menu Item Image'}
             />
             <div className="menu-card-content">
