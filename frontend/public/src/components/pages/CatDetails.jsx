@@ -1,6 +1,5 @@
 import { useNavigate, useParams } from "react-router";
 import Spacer from '../../common/Spacer.jsx';
-import { catData } from '../mockData/catData';
 import Button from '../../forms/input/Button.jsx';
 import GoBack from '../../common/GoBack.jsx';
 import ErrorPage from './ErrorPage.jsx';

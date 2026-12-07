@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import InputErrorMessage from './input/InputErrorMessage';
 import Button from './input/Button';
 import Spacer from '../common/Spacer';
 import FormItem from './input/FormItem';
 import Input from './input/Input';
-import { catData } from '../components/mockData/catData';
+import { DataContext } from '../context/DataContext.jsx';
 
 const initialData = {
     firstName: '',
@@ -48,6 +48,8 @@ const errorMessages = {
 
 const AdoptionForm = ({ handleCloseForm, setShowSuccess }) => {
     const [data, setData] = useState({ ...initialData });
+    const { allCats } = use(DataContext);
+    const [submitError, setSubmitError] = useState('');
     const [hasErrors, setHasErrors] = useState(false);
 
     const isValid = () => {
@@ -80,26 +82,63 @@ const AdoptionForm = ({ handleCloseForm, setShowSuccess }) => {
         }));
     };
 
-    const handleSubmit = (domEvent) => {
-        domEvent.preventDefault();
+    const saveNewAdoption = async adoptionData => {
+        try {
+            const response = await fetch('http://localhost:8080/api/adoptions/add', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(adoptionData),
+            });
 
-        if (!isValid()) {
-            setHasErrors(true);
-        } else {
-            setData({ ...initialData });
-            setHasErrors(false);
+            if (!response.ok) {
+                throw new Error('Could not submit your application (${response.status}).');
+            }
+            setData({...initialData});
             setShowSuccess(true);
 
-            if (handleCloseForm) {
+            if (handleCloseForm){
                 handleCloseForm();
             }
 
-            setTimeout(() => {
-            setShowSuccess(false);
-        }, 3000)
-
+            setTimeout(() => setShowSuccess(false), 3000);
+        } catch (error) {
+            setSubmitError(error.message);
         }
     };
+
+    const handleSubmit = domEvent => {
+        domEvent.preventDefault();
+        setSubmitError('');
+
+        if (!isValid()) {
+            setHasErrors(true);
+            return;
+        }
+
+        setHasErrors(false);
+
+        const adoptionData = {
+            first_name: data.firstName,
+            last_name: data.lastName,
+            email: data.emailAddress,
+            phone_number: data.phoneNumber,
+            street_address: data.streetAddress,
+            city: data.city,
+            state: data.state,
+            zip_code: data.zipCode,
+            about_your_home: data.aboutYourHome,
+            type_of_home: data.typeOfHome,
+            catId: Number(data.catInterestedIn),
+            why_adopt: data.whyAdopt,
+            describe_your_lifestyle: data.describeYourLifestyle,
+            new_cat_life: data.newCatLife,
+            commitment_entire_life: data.commitmentEntireLife === 'yes',
+            keep_indoors: data.keepIndoors === 'yes',
+            additional_comments: data.additionalComments,
+        };
+
+        saveNewAdoption(adoptionData);
+    }
 
     return (
         <>
@@ -316,7 +355,7 @@ const AdoptionForm = ({ handleCloseForm, setShowSuccess }) => {
                     >
                         <option value="">Select a cat</option>
 
-                        {catData
+                        {(allCats ?? [])
                             .filter((cat) => cat.available)
                             .map((cat) => (
                                 <option key={cat.id} value={cat.id}>
@@ -473,9 +512,11 @@ const AdoptionForm = ({ handleCloseForm, setShowSuccess }) => {
                         rows="5"
                         required={false}
                     />
-                </FormItem>
+                    </FormItem>
                 
                 <Spacer marginY="20px" />
+
+                {submitError && <p role="alert">{submitError}</p>}
 
                 <Button
                     id={`submit-adoption-request`}
