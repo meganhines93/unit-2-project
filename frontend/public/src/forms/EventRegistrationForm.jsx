@@ -25,6 +25,7 @@ const errorMessages = {
 const EventRegistrationForm = ({ event, registration, setRegistration, handleCloseForm, setShowSuccess }) => {
     const [data, setData] = useState( registration || { ...initialData, eventId: event.id });
     const [hasErrors, setHasErrors] = useState(false);
+    const [submitError, setSubmitError] = useState('');
 
     const isValid = () => {
         return (
@@ -44,20 +45,53 @@ const EventRegistrationForm = ({ event, registration, setRegistration, handleClo
         }));
     };
 
-    const handleSubmit = (domEvent) => {
+     const saveNewEvent = async eventData => {
+        try {
+            const response = await fetch('http://localhost:8080/api/reservations/add', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(eventData),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Could not submit your reservation (${response.status}).`);
+            }
+            setData({...initialData});
+            setShowSuccess(true);
+
+            if (handleCloseForm){
+                handleCloseForm();
+            }
+
+            setTimeout(() => setShowSuccess(false), 3000);
+        } catch (error) {
+            setSubmitError(error.message);
+        }
+    };
+
+    const handleSubmit = domEvent => {
         domEvent.preventDefault();
+        setSubmitError('');
+
         if (!isValid()) {
             setHasErrors(true);
-        } else {
-            setRegistration(data);
-            setShowSuccess(true);
-            handleCloseForm();
+            return;
         }
 
-        setTimeout(() => {
-            setShowSuccess(false);
-        }, 3000)
-    };
+        setHasErrors(false);
+
+        const eventData = {
+            eventId: event.id,
+            first_name: data.firstName,
+            last_name: data.lastName,
+            email: data.emailAddress,
+            phone_number: data.phoneNumber,
+            number_of_guests: Number(data.numberOfGuests),
+        };
+
+        saveNewEvent(eventData);
+    }
+
 
     return (
         <>
@@ -149,6 +183,8 @@ const EventRegistrationForm = ({ event, registration, setRegistration, handleClo
                     classes="cancel-registration-button"
                     handleClick={handleCloseForm}
                 />
+
+                {submitError && <p role="alert">{submitError}</p>}
 
                 <Button
                     id={`submit-event-${event.id}`}
