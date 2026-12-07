@@ -37,6 +37,7 @@ const errorMessages = {
 const VolunteerForm = ({ handleCloseForm, setShowSuccess }) => {
     const [data, setData] = useState({ ...initialData });
     const [hasErrors, setHasErrors] = useState(false);
+    const [submitError, setSubmitError] = useState('');
 
     const isValid = () => {
         return (
@@ -79,25 +80,58 @@ const VolunteerForm = ({ handleCloseForm, setShowSuccess }) => {
         }
     };
 
-    const handleSubmit = (domEvent) => {
-        domEvent.preventDefault();
+    const saveNewVolunteer = async volunteerData => {
+        try {
+            const response = await fetch('http://localhost:8080/api/volunteers/add', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(volunteerData),
+            });
 
-        if (!isValid()) {
-            setHasErrors(true);
-        } else {
-            setData({ ...initialData });
-            setHasErrors(false);
+            if (!response.ok) {
+                throw new Error('Could not submit your application (${response.status}).');
+            }
+            setData({...initialData});
             setShowSuccess(true);
 
-            if (handleCloseForm) {
+            if (handleCloseForm){
                 handleCloseForm();
             }
 
-            setTimeout(() => {
-            setShowSuccess(false);
-        }, 3000)
+            setTimeout(() => setShowSuccess(false), 3000);
+        } catch (error) {
+            setSubmitError(error.message);
         }
     };
+
+    const handleSubmit = domEvent => {
+        domEvent.preventDefault();
+        setSubmitError('');
+
+        if (!isValid()) {
+            setHasErrors(true);
+            return;
+        }
+
+        setHasErrors(false);
+
+        const volunteerData = {
+            first_name: data.firstName,
+            last_name: data.lastName,
+            email: data.emailAddress,
+            phone_number: data.phoneNumber,
+            street_address: data.streetAddress,
+            city: data.city,
+            state: data.state,
+            zip_code: data.zipCode,
+            days_available: data.daysAvailable.join(', '),
+            time_available: data.timeAvailable,
+            experience: data.experience,
+            additional_information: data.additionalInformation,
+        };
+
+        saveNewVolunteer(volunteerData);
+    }
 
     return (
         <>
@@ -355,6 +389,8 @@ const VolunteerForm = ({ handleCloseForm, setShowSuccess }) => {
                     />
                 </FormItem>
                 </section>
+
+                {submitError && <p role="alert">{submitError}</p>}
 
                 <Button
                     id="submit-volunteer-request"
