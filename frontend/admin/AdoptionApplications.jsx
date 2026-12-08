@@ -13,7 +13,7 @@ const AdoptionApplications = () => {
 
     return (
     
-        <main className="adoption-application-page">
+        <main className="staff-page">
             <GoBack
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}

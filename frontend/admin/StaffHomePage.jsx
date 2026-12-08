@@ -58,15 +58,15 @@ const handleGoToEventReservations = () =>{
                         </button>
                     </div>
                     <div>
-                        <button onClick={handleGoToManageCafe}>
-                            <h3>Manage Cafe Menu</h3>
-                            <p>Create, edit cat profiles, availability and cat notes.</p>
-                        </button>
-                    </div>
-                    <div>
                         <button onClick={handleGoToVolunteerApplications}>
                             <h3>Volunteer Applications</h3>
                             <p>Review volunteer applications.</p>
+                        </button>
+                    </div>
+                    <div>
+                        <button onClick={handleGoToManageCafe}>
+                            <h3>Manage Cafe Menu</h3>
+                            <p>Create, edit cat profiles, availability and cat notes.</p>
                         </button>
                     </div>
                     <div>

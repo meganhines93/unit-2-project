@@ -13,7 +13,7 @@ const EventReservations = () => {
 
     return (
     
-        <main className="volunteer-application-page">
+        <main className="staff-page">
             <GoBack
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}

@@ -172,7 +172,11 @@
 /* CAT PAGE */
 .meet-the-cats-page,
 .events-page,
-.menu-page {
+.menu-page,
+.manage-cats-page,
+.manage-cafe-page,
+.adoption-application-page,
+.manage-events-page {
     background-color: #F7F2E9;
     padding: 30px 20px;
 }

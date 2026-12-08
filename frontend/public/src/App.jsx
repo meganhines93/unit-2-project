@@ -10,12 +10,13 @@ import ErrorPage from './components/pages/ErrorPage';
 import { useState } from 'react';
 import StaffLogin from '../../admin/StaffLogin';
 import StaffHomePage from '../../admin/StaffHomePage';
-import ManageCats from '../../admin/ManageCats';
+import ManageCats from '../../admin/Cats/ManageCats';
 import AdoptionApplications from '../../admin/AdoptionApplications';
-import ManageEvents from '../../admin/ManageEvents';
+import ManageEvents from '../../admin/Events/ManageEvents';
 import VolunteerApplications from '../../admin/VolunteerApplications';
 import EventReservations from '../../admin/EventReservations';
-import ManageCafe from '../../admin/ManageCafe';
+import ManageCafe from '../../admin/Cafe/ManageCafe';
+import AddEventForm from '../../admin/Events/AddEventForm';
 
 function App() {
   const [isStaff, setIsStaff] = useState(false);
@@ -29,6 +30,7 @@ function App() {
             <Route path="/VolunteerApplications" element={<VolunteerApplications exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/EventReservations" element={<EventReservations exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/ManageCafe" element={<ManageCafe exitStaffView={() => setIsStaff(false)} />}/>
+            <Route path="/addEvent" element={<AddEventForm exitStaffView={() => setIsStaff(false)} />}/>
         </Routes>
     );
 }

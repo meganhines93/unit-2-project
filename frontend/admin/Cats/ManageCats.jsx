@@ -1,9 +1,9 @@
 import { use, useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import CatCard from '../public/src/components/pages/Cards/CatCard.jsx';
-import Button from '../public/src/forms/input/Button.jsx';
-import { DataContext } from '../public/src/context/DataContext.jsx';
-import GoBack from '../public/src/common/GoBack.jsx'
+import CatCard from '../../public/src/components/pages/Cards/CatCard.jsx';
+import Button from '../../public/src/forms/input/Button.jsx';
+import { DataContext } from '../../public/src/context/DataContext.jsx';
+import GoBack from '../../public/src/common/GoBack.jsx'
 
 const ManageCats = () => {
     const navigate = useNavigate();
@@ -16,7 +16,7 @@ const ManageCats = () => {
 
     return (
     
-        <main className="meet-the-cats-page">
+        <main className="manage-cats-page">
             <GoBack
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}

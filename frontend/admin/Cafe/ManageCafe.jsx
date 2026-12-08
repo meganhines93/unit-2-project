@@ -1,9 +1,9 @@
 import { use, useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { DataContext } from '../public/src/context/DataContext.jsx';
-import GoBack from '../public/src/common/GoBack.jsx'
+import { DataContext } from '../../public/src/context/DataContext.jsx';
+import GoBack from '../../public/src/common/GoBack.jsx'
 
-const ManageEvents = () => {
+const ManageCafe = () => {
     const navigate = useNavigate();
 
     const handleGoToStaffHomePage = () => {
@@ -13,14 +13,14 @@ const ManageEvents = () => {
 
     return (
     
-        <main className="manage-events-page">
+        <main className="staff-page">
             <GoBack
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}
                 />
-            <h1 className="manage-events-header">Manage Events</h1>
-            <div className="manage-events-subtitle">
-            <p>Create, edit, and schedule cafe events.</p>
+            <h1 className="volunteer-application-header">Manage Cafe</h1>
+            <div className="volunteer-application-subtitle">
+            <p>View and manage upcoming cafe event reservations.</p>
             </div>
             <section>
             </section>
@@ -28,4 +28,4 @@ const ManageEvents = () => {
     );
 };
 
-export default ManageEvents;
+export default ManageCafe;
