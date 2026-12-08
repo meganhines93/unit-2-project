@@ -78,7 +78,7 @@ const handleGoToEventReservations = () =>{
                     <div>
                         <button onClick={handleGoToEventReservations}>
                             <h3>Event Reservations</h3>
-                            <p>View and manage upcoming cafe reservations.</p>
+                            <p>View and manage upcoming cafe event reservations.</p>
                         </button>
                     </div>
                 </section>
