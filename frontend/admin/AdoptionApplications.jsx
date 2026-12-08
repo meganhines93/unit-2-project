@@ -11,8 +11,6 @@ const AdoptionApplications = () => {
     };
 
 
-
-
     return (
     
         <main className="adoption-application-page">

@@ -12,6 +12,8 @@ import StaffLogin from '../../admin/StaffLogin';
 import StaffHomePage from '../../admin/StaffHomePage';
 import ManageCats from '../../admin/ManageCats';
 import AdoptionApplications from '../../admin/AdoptionApplications';
+import ManageEvents from '../../admin/ManageEvents';
+
 
 function App() {
   const [isStaff, setIsStaff] = useState(false);
@@ -21,6 +23,7 @@ function App() {
             <Route path="/staff" element={<StaffHomePage exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/ManageCats" element={<ManageCats exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/AdoptionApplications" element={<AdoptionApplications exitStaffView={() => setIsStaff(false)} />}/>
+            <Route path="/ManageEvents" element={<ManageEvents exitStaffView={() => setIsStaff(false)} />}/>
         </Routes>
     );
 }
