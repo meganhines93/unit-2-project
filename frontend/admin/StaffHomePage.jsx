@@ -26,8 +26,8 @@ const handleGoToManageEvents = () =>{
     navigate ('/ManageEvents')
 };
 
-const handleGoToReservations = () =>{
-    navigate ('/Reservations')
+const handleGoToEventReservations = () =>{
+    navigate ('/EventReservations')
 };
 
     return(
@@ -76,8 +76,8 @@ const handleGoToReservations = () =>{
                         </button>
                     </div>
                     <div>
-                        <button onClick={handleGoToReservations}>
-                            <h3>Reservations</h3>
+                        <button onClick={handleGoToEventReservations}>
+                            <h3>Event Reservations</h3>
                             <p>View and manage upcoming cafe reservations.</p>
                         </button>
                     </div>
