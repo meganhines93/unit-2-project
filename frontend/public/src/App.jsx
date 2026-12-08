@@ -7,12 +7,14 @@ import Events from './components/pages/CafeEvents'
 import MeetTheCats from './components/pages/MeetTheCats'
 import CatDetails from './components/pages/CatDetails'
 import ErrorPage from './components/pages/ErrorPage';
+import { useState } from 'react';
+import StaffLogin from '../../admin/StaffLogin';
 
 function App() {
-
+  const [isStaff, setIsStaff] = useState(false);
   return (
     <>
-    <Header />     
+    <Header/>    
       <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cats" element={<MeetTheCats />} />
@@ -27,7 +29,15 @@ function App() {
             } />
       </Routes>
 
-    <Footer />
+    <Footer>
+            {isStaff ? (
+              <button type="button" onClick={() => setIsStaff(false)}>
+              Exit Staff View
+              </button>
+            ) : (
+              <StaffLogin enterStaffView={() => setIsStaff(true)} />
+          )}
+    </Footer>
     </>
   );
 }

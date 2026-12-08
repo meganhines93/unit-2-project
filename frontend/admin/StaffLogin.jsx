@@ -1,5 +1,5 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useState } from 'react-router';
 import InputErrorMessage from '../public/src/forms/input/InputErrorMessage';
 import Button from '../public/src/forms/input/Button';
 import FormItem from '../public/src/forms/input/FormItem';
@@ -10,9 +10,10 @@ const initialData = {
     password: '',
 }
 
-const StaffLogin = () => {
+const StaffLogin = ({enterStaffView}) => {
     const [data, setData] = useState({...initialData});
     const [hasErrors, setHasErrors] = useState(false);
+    const [submitError, setSubmitError] = useState('');
 
     const isValid = () => {
         return data.emailAddress.trim() !== '' && data.password !== '';
@@ -26,14 +27,35 @@ const handleDataChange = domEvent => {
     }));
 };
 
+const navigate = useNavigate();
+
 const handleSubmit = domEvent => {
     domEvent.preventDefault();
-    setHasErrors(!isValid());
+    setSubmitError('');
+
+    if(!isValid()) {
+        setHasErrors(true);
+        return;
+    }
+
+    setHasErrors(false);
+
+    if (
+        data.emailAddress.trim().toLowerCase () !== 'staff@dailypurr.com' || data.password !== 'DailyPurr'
+    ) {
+        setSubmitError('Email or password is incorrect.');
+        return;
+    }
+
+    enterStaffView();
+    setData({...initialData});
+    navigate('/staff');
 };
+
 
 return (
     <main className="staff-login-page">
-        <h1>Staff Login</h1>
+        <h2>Staff Login</h2>
         <form className="staff-login-form" onSubmit={handleSubmit}>
             <FormItem classes="email-address-item">
                 <label htmlFor="emailAddress">Email Address</label>
@@ -62,8 +84,11 @@ return (
                 />
             </FormItem>
 
+            {submitError && <p role="alert">{submitError}</p>}
             <Button id="staff-login" type="submit" label="Sign In"/>
         </form>
     </main>
 )
 }
+
+export default StaffLogin;

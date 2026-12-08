@@ -1,6 +1,7 @@
+import { Link } from 'react-router';
 import NavMenu from './NavMenu';
 
-const Header = () => {
+const Header = ({ isStaff, existStaffView }) => {
     return (
         <header className="header">
             <div className="header-content">
