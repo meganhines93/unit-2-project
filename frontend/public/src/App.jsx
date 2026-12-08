@@ -9,9 +9,17 @@ import CatDetails from './components/pages/CatDetails'
 import ErrorPage from './components/pages/ErrorPage';
 import { useState } from 'react';
 import StaffLogin from '../../admin/StaffLogin';
+import StaffHomePage from '../../admin/StaffHomePage';
 
 function App() {
   const [isStaff, setIsStaff] = useState(false);
+  if (isStaff) {
+    return (
+        <Routes>
+            <Route path="/staff" element={<StaffHomePage exitStaffView={() => setIsStaff(false)} />}/>
+        </Routes>
+    );
+}
   return (
     <>
     <Header/>    
@@ -21,6 +29,7 @@ function App() {
           <Route path="/menu" element={<Menu />} />
           <Route path="/events" element={<Events />} />
           <Route path="/cats/:id" element={<CatDetails />} />
+          
           <Route path="*"
             element={
               <ErrorPage>
