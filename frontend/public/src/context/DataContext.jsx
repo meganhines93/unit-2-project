@@ -15,6 +15,9 @@ export function DataContextProvider({ children }){
     const [allAdoptions, setAllAdoptions] = useState(null);
     const [adoptionsError, setAdoptionsError] = useState('');
 
+    const [allVolunteers, setAllVolunteers] = useState(null);
+    const [volunteersError, setVolunteersError] = useState('');
+
     
     async function fetchCats(){
         setCatsError('');
@@ -80,11 +83,28 @@ export function DataContextProvider({ children }){
         }
     }
 
+    async function fetchVolunteers(){
+        setVolunteersError('');
+
+        try {
+            const response = await fetch('http://localhost:8080/api/volunteers');
+
+            if (!response.ok){
+                throw new Error('Could not load volunteers.');
+            }
+            const volunteers = await response.json();
+            setAllVolunteers(volunteers);
+        } catch (error) {
+            setVolunteersError(error.message);
+        }
+    }
+
     useEffect(() =>{
         fetchCats();
         fetchEvents();
         fetchMenuItems();
         fetchAdoptions();
+        fetchVolunteers();
     }, []);
 
     return (
@@ -100,7 +120,10 @@ export function DataContextProvider({ children }){
             fetchMenuItems,
             allAdoptions, 
             adoptionsError, 
-            fetchAdoptions
+            fetchAdoptions,
+            allVolunteers, 
+            volunteersError, 
+            fetchVolunteers
             }}>
             {children}
         </DataContext.Provider>
