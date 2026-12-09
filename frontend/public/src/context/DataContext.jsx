@@ -9,7 +9,7 @@ export function DataContextProvider({ children }){
     const [allEvents, setAllEvents] = useState(null);
     const [eventsError, setEventsError] = useState('');
 
-    const [allMenuItems, setAllMenuItems] = useState(null);
+    const [allMenuItems, setAllMenuItems] = useState([]);
     const [menuItemsError, setMenuItemsError] = useState('');
 
     const [allAdoptions, setAllAdoptions] = useState(null);

@@ -29,18 +29,6 @@ public class MenuItemController {
         return new ResponseEntity<>(allMenuItems, HttpStatus.OK);
     }
 
-    @GetMapping(value="/delete/{menuitemId}")
-    public ResponseEntity<?> deleteMenuItems(@PathVariable int menuitemId) throws NoResourceFoundException {
-        MenuItems menuitem = menuItemsRepository.findById(menuitemId).orElse(null);
-        if (menuitem == null) {
-            String path = "/api/menuitem/delete/" + menuitemId;
-            throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
-        } else {
-            menuItemsRepository.deleteById(menuitemId);
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        }
-    }
-
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewMenuItem(@Valid @RequestBody MenuItemDTO menuItemData) {
         MenuItems menuItems = new MenuItems(
@@ -71,7 +59,7 @@ public class MenuItemController {
     public ResponseEntity<?> deleteMenuItem(@PathVariable int menuItemId) throws NoResourceFoundException {
         MenuItems menuItems = menuItemsRepository.findById(menuItemId).orElse(null);
         if (menuItems == null) {
-            String path = "/api/menuItem/delete/" + menuItemId;
+            String path = "/api/menuItems/delete/" + menuItemId;
             throw new NoResourceFoundException(HttpMethod.DELETE, path, path);
         } else {
             menuItemsRepository.deleteById(menuItemId);

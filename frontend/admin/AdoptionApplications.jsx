@@ -24,15 +24,15 @@ const AdoptionApplications = () => {
             <p>Review, update, and take action on applications.</p>
             </div>
             <section>
-                <table>
-                    <thread>
+                <table className="staff-table">
+                    <thead>
                         <th>First Name</th>
                         <th>Last Name</th>
                         <th>Email</th>
                         <th>Phone Number</th>
                         <th>Cat</th>
                         <th>Status</th>
-                    </thread>
+                    </thead>
                     <tbody>
                         {allAdoptions.map((adoptions) => (
                             <tr key={adoptions.id}>

@@ -24,8 +24,8 @@ const VolunteerApplications = () => {
             <p>Review volunteer applications.</p>
             </div>
             <section>
-                <table>
-                    <thread>
+                <table className="staff-table">
+                    <thead>
                         <th>First Name</th>
                         <th>Last Name</th>
                         <th>Email</th>
@@ -38,7 +38,7 @@ const VolunteerApplications = () => {
                         <th>Times Available</th>
                         <th>Experience</th>
                         <th>Additional Information</th>
-                    </thread>
+                    </thead>
                     <tbody>
                         {allVolunteers.map((volunteers) => (
                             <tr key={volunteers.id}>

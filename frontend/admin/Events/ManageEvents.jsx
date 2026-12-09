@@ -5,7 +5,8 @@ import GoBack from '../../public/src/common/GoBack.jsx'
 
 const ManageEvents = () => {
     const navigate = useNavigate();
-    const { allEvents, eventsError } = use(DataContext);
+    const { allEvents, eventsError, fetchEvents } = use(DataContext);
+    const [deleteMessage, setDeleteMessage] = useState('');
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');
@@ -14,6 +15,31 @@ const ManageEvents = () => {
     const handleGotToAddEventForm = () => {
         navigate('/addEvent');
     }
+
+
+    const deleteEvent = async id => {
+    let message = '';
+    setDeleteMessage('');
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/events/delete/${id}`,
+            { method: 'DELETE' }
+        );
+
+        if (!response.ok) {
+            throw new Error(`Delete failed with status ${response.status}`);
+        } else {
+            message = 'Event deleted successfully.';
+        }
+        } catch (error) {
+            console.error(error.message);
+            message = 'Could not delete the event. Please try again.';
+        } finally {
+            setDeleteMessage(message);
+        }
+    };
+
 
 
     return (
@@ -32,25 +58,33 @@ const ManageEvents = () => {
                             <h3>Add New Event</h3>
                         </button>
             </section>
-
+            {deleteMessage && <p role="status">{deleteMessage}</p>}
+            {eventsError && <p>Could not load events.</p>}
             <section>
-                <table>
-                    <thread>
-                        <th>title</th>
-                        <th>date</th>
-                        <th>time</th>
-                        <th>price</th>
-                        <th>capacity</th>
-                        <th>category</th>
-                    </thread>
+                <table className="staff-table">
+                    <thead>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Price</th>
+                        <th>Capacity</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </thead>
                     <tbody>
                         {allEvents.map((events) => (
                             <tr key={events.id}>
                                 <td>{events.title}</td>
+                                <td>{events.date}</td>
                                 <td>{events.time}</td>
                                 <td>{events.price}</td>
                                 <td>{events.capacity}</td>
                                 <td>{events.category}</td>
+                                <td>
+                                    <button type="button" onClick={() => deleteEvent(events.id)}>
+    Delete
+</button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>

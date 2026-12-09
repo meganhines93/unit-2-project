@@ -24,15 +24,15 @@ const EventReservations = () => {
             <p>View and manage upcoming cafe event reservations.</p>
             </div>
             <section>
-                <table>
-                    <thread>
+                <table className="staff-table">
+                    <thead>
                         <th>First Name</th>
                         <th>Last Name</th>
                         <th>Email</th>
                         <th>Phone Number</th>
                         <th>Number of Guests</th>
                         <th>Event</th>
-                    </thread>
+                    </thead>
                     <tbody>
                         {allReservations.map((reservations) => (
                             <tr key={reservations.id}>
