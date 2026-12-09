@@ -1,4 +1,4 @@
-import { use, useState, useEffect } from "react";
+import { use, useContent } from 'react';
 import { useNavigate } from "react-router";
 import CatCard from '../../public/src/components/pages/Cards/CatCard.jsx';
 import Button from '../../public/src/forms/input/Button.jsx';
@@ -31,8 +31,29 @@ const ManageCats = () => {
             </div>
             <section>
                 <button onClick={handleGotToAddCatForm}>
-                            <h3>Add New Cat</h3>
-                        </button>
+                    <h3>Add New Cat</h3>
+                </button>
+            </section>
+
+            <section>
+                <table>
+                    <thread>
+                        <th>Name</th>
+                        <th>Breed</th>
+                        <th>Age</th>
+                        <th>Availability</th>
+                    </thread>
+                    <tbody>
+                        {allCats.map((cat) => (
+                            <tr key={cat.id}>
+                                <td>{cat.name}</td>
+                                <td>{cat.breed}</td>
+                                <td>{cat.age}</td>
+                                <td>{cat.available ? 'Yes' : 'No'}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </section>
         </main>
     );
