@@ -18,6 +18,9 @@ export function DataContextProvider({ children }){
     const [allVolunteers, setAllVolunteers] = useState(null);
     const [volunteersError, setVolunteersError] = useState('');
 
+    const [allReservations, setAllReservations] = useState([]);
+    const [reservationsError, setReservationsError] = useState('');
+
     
     async function fetchCats(){
         setCatsError('');
@@ -99,12 +102,29 @@ export function DataContextProvider({ children }){
         }
     }
 
+    async function fetchReservations(){
+        setReservationsError('');
+
+        try {
+            const response = await fetch('http://localhost:8080/api/reservations');
+
+            if (!response.ok){
+                throw new Error('Could not load event reservations.');
+            }
+            const reservations = await response.json();
+            setAllReservations(reservations);
+        } catch (error) {
+            setReservationsError(error.message);
+        }
+    }
+
     useEffect(() =>{
         fetchCats();
         fetchEvents();
         fetchMenuItems();
         fetchAdoptions();
         fetchVolunteers();
+        fetchReservations();
     }, []);
 
     return (
@@ -123,7 +143,10 @@ export function DataContextProvider({ children }){
             fetchAdoptions,
             allVolunteers, 
             volunteersError, 
-            fetchVolunteers
+            fetchVolunteers,
+            allReservations, 
+            reservationsError, 
+            fetchReservations
             }}>
             {children}
         </DataContext.Provider>

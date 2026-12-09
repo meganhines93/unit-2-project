@@ -5,6 +5,7 @@ import GoBack from '../public/src/common/GoBack.jsx'
 
 const EventReservations = () => {
     const navigate = useNavigate();
+    const { allReservations } = use(DataContext);
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');
@@ -23,6 +24,28 @@ const EventReservations = () => {
             <p>View and manage upcoming cafe event reservations.</p>
             </div>
             <section>
+                <table>
+                    <thread>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th>Number of Guests</th>
+                        <th>Event</th>
+                    </thread>
+                    <tbody>
+                        {allReservations.map((reservations) => (
+                            <tr key={reservations.id}>
+                                <td>{reservations.first_name}</td>
+                                <td>{reservations.last_name}</td>
+                                <td>{reservations.email}</td>
+                                <td>{reservations.phone_number}</td>
+                                <td>{reservations.number_of_guests}</td>
+                                <td>{reservations.event_id}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </section>
         </main>
     );
