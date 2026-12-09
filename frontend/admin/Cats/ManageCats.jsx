@@ -13,6 +13,10 @@ const ManageCats = () => {
         navigate('/staff');
     };
 
+    const handleGotToAddCatForm = () => {
+        navigate('/addCat');
+    }
+
 
     return (
     
@@ -26,6 +30,9 @@ const ManageCats = () => {
             <p>Update cat profiles and control which cats appear on the public site.</p>
             </div>
             <section>
+                <button onClick={handleGotToAddCatForm}>
+                            <h3>Add New Cat</h3>
+                        </button>
             </section>
         </main>
     );

@@ -17,6 +17,7 @@ import VolunteerApplications from '../../admin/VolunteerApplications';
 import EventReservations from '../../admin/EventReservations';
 import ManageCafe from '../../admin/Cafe/ManageCafe';
 import AddEventForm from '../../admin/Events/AddEventForm';
+import AddCatForm from '../../admin/Cats/AddCatForm';
 
 function App() {
   const [isStaff, setIsStaff] = useState(false);
@@ -31,6 +32,7 @@ function App() {
             <Route path="/EventReservations" element={<EventReservations exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/ManageCafe" element={<ManageCafe exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/addEvent" element={<AddEventForm exitStaffView={() => setIsStaff(false)} />}/>
+            <Route path="/addCat" element={<AddCatForm exitStaffView={() => setIsStaff(false)} />}/>
         </Routes>
     );
 }
