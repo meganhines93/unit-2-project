@@ -34,15 +34,14 @@ const ManageCats = () => {
                     <h3>Add New Cat</h3>
                 </button>
             </section>
-
             <section>
-                <table>
-                    <thread>
-                        <th>Name</th>
-                        <th>Breed</th>
-                        <th>Age</th>
-                        <th>Availability</th>
-                    </thread>
+                <table className="staff-table">
+                    <thead>
+                            <th>Name</th>
+                            <th>Breed</th>
+                            <th>Age</th>
+                            <th>Availability</th>
+                    </thead>
                     <tbody>
                         {allCats.map((cat) => (
                             <tr key={cat.id}>

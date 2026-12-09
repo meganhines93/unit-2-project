@@ -465,3 +465,30 @@ button:hover {
     margin: 20px 0 0;
     padding: 0;
 }
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.staff-table th,
+.staff-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid #d4d8cf;
+}
+
+.staff-table thead tr,
+.staff-table tbody tr:nth-child(even){
+    background-color: #e8ede3;
+}
+
+.staff-table tbody tr:hover {
+    background-color: #dbe5d6;
+}
+
+.staff-table thead th {
+    background-color: #39483a;
+    color: white;
+}
