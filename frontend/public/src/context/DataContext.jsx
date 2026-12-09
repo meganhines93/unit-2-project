@@ -12,6 +12,9 @@ export function DataContextProvider({ children }){
     const [allMenuItems, setAllMenuItems] = useState(null);
     const [menuItemsError, setMenuItemsError] = useState('');
 
+    const [allAdoptions, setAllAdoptions] = useState(null);
+    const [adoptionsError, setAdoptionsError] = useState('');
+
     
     async function fetchCats(){
         setCatsError('');
@@ -61,10 +64,27 @@ export function DataContextProvider({ children }){
         }
     }
 
+   async function fetchAdoptions(){
+        setAdoptionsError('');
+
+        try {
+            const response = await fetch('http://localhost:8080/api/adoptions');
+
+            if (!response.ok){
+                throw new Error('Could not load adoption applications.');
+            }
+            const adoptions = await response.json();
+            setAllAdoptions(adoptions);
+        } catch (error) {
+            setAdoptionsError(error.message);
+        }
+    }
+
     useEffect(() =>{
         fetchCats();
         fetchEvents();
         fetchMenuItems();
+        fetchAdoptions();
     }, []);
 
     return (
@@ -77,7 +97,10 @@ export function DataContextProvider({ children }){
             fetchEvents,
             allMenuItems, 
             menuItemsError, 
-            fetchMenuItems
+            fetchMenuItems,
+            allAdoptions, 
+            adoptionsError, 
+            fetchAdoptions
             }}>
             {children}
         </DataContext.Provider>

@@ -5,6 +5,7 @@ import GoBack from '../public/src/common/GoBack.jsx'
 
 const AdoptionApplications = () => {
     const navigate = useNavigate();
+    const { allAdoptions, setAllAdoptions } = use(DataContext);
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');
@@ -23,6 +24,28 @@ const AdoptionApplications = () => {
             <p>Review, update, and take action on applications.</p>
             </div>
             <section>
+                <table>
+                    <thread>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th>Cat</th>
+                        <th>Status</th>
+                    </thread>
+                    <tbody>
+                        {allAdoptions.map((adoptions) => (
+                            <tr key={adoptions.id}>
+                                <td>{adoptions.first_name}</td>
+                                <td>{adoptions.last_name}</td>
+                                <td>{adoptions.email}</td>
+                                <td>{adoptions.phone_number}</td>
+                                <td>{adoptions.cat}</td>
+                                <td>{adoptions.status}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </section>
         </main>
     );
