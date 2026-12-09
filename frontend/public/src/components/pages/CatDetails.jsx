@@ -3,11 +3,14 @@ import Spacer from '../../common/Spacer.jsx';
 import Button from '../../forms/input/Button.jsx';
 import GoBack from '../../common/GoBack.jsx';
 import ErrorPage from './ErrorPage.jsx';
+import { use } from "react";
+import { DataContext } from "../../context/DataContext.jsx";
 
 
-const CatDetails = ({ catsError }) => {
+const CatDetails = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { allCats, catsError } = use(DataContext);
 
     const handleGoToMeetTheCats = () => {
         navigate('/cats');
@@ -32,7 +35,11 @@ const CatDetails = ({ catsError }) => {
         );
     }
 
-    const cat = catData.find((cat) => String(cat.id) === id);
+    if (allCats === null) {
+        return <p>Loading cat details...</p>;
+    }
+
+    const cat = allCats.find((cat) => String(cat.id) === id);
 
     if (!cat) {
         return (
@@ -57,7 +64,7 @@ const CatDetails = ({ catsError }) => {
 
             <img
                 className="cat-details-image"
-                src={cat.imageId}
+                src={cat.imageURL}
                 alt={`Image of ${cat.name}`}
             />
 
@@ -102,7 +109,7 @@ const CatDetails = ({ catsError }) => {
                 </h2>
 
                 <div className="goodWith-container">
-                    {cat.goodWith.map((goodWith) => (
+                    {cat.good_with.map((goodWith) => (
                         <span className="goodWith-bubble" key={goodWith}>
                             {goodWith}
                         </span>
@@ -113,10 +120,10 @@ const CatDetails = ({ catsError }) => {
                     ADOPTION INFO
                 </h2>
 
-                <p> {cat.adoptionInfo} </p>
+                <p> {cat.adoption_info} </p>
 
                 <p>
-                    Adoption Fee: ${cat.adoptionFee}
+                    Adoption Fee: ${cat.adoption_fee}
                 </p>
 
             </div>
