@@ -10,6 +10,10 @@ const ManageCafe = () => {
         navigate('/staff');
     };
 
+    const handleGotToAddCafeItemForm = () => {
+        navigate('/addCafeItem');
+    }
+
 
     return (
     
@@ -23,6 +27,9 @@ const ManageCafe = () => {
             <p>View and manage upcoming cafe event reservations.</p>
             </div>
             <section>
+                <button onClick={handleGotToAddCafeItemForm}>
+                            <h3>Add New Cafe Item</h3>
+                        </button>
             </section>
         </main>
     );
