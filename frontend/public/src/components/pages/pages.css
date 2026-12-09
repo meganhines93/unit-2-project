@@ -200,7 +200,7 @@
 .cat-header {
     color: black;
     text-align: center;
-}
+} 
 
 .cat-card-container {
     display: grid;
@@ -210,6 +210,7 @@
     margin: 20px 0 0;
     padding: 0;
 }
+
 
 .cat-card-item {
     list-style: none;
@@ -453,4 +454,14 @@ button:hover {
     .adoption-form {
         padding: 20px;
     }
+}
+
+
+.staff-nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
 }

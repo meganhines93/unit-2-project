@@ -5,7 +5,7 @@ import GoBack from '../public/src/common/GoBack.jsx'
 
 const EventReservations = () => {
     const navigate = useNavigate();
-    const { allReservations } = use(DataContext);
+    const { allReservations, setAllReservations } = use(DataContext);
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');

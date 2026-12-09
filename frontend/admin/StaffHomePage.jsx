@@ -52,18 +52,6 @@ const handleGoToEventReservations = () =>{
                         </button>
                     </div>
                     <div>
-                        <button onClick={handleGoToAdoptionApplications}>
-                            <h3>Adoption Applications</h3>
-                            <p>Review, update, and take action on applications.</p>
-                        </button>
-                    </div>
-                    <div>
-                        <button onClick={handleGoToVolunteerApplications}>
-                            <h3>Volunteer Applications</h3>
-                            <p>Review volunteer applications.</p>
-                        </button>
-                    </div>
-                    <div>
                         <button onClick={handleGoToManageCafe}>
                             <h3>Manage Cafe Menu</h3>
                             <p>Create, edit cat profiles, availability and cat notes.</p>
@@ -73,6 +61,18 @@ const handleGoToEventReservations = () =>{
                         <button onClick={handleGoToManageEvents}>
                             <h3>Manage Events</h3>
                             <p>Create, edit, and schedule cafe events.</p>
+                        </button>
+                    </div>
+                    <div>
+                        <button onClick={handleGoToAdoptionApplications}>
+                            <h3>Adoption Applications</h3>
+                            <p>Review, update, and take action on applications.</p>
+                        </button>
+                    </div>
+                    <div>
+                        <button onClick={handleGoToVolunteerApplications}>
+                            <h3>Volunteer Applications</h3>
+                            <p>Review volunteer applications.</p>
                         </button>
                     </div>
                     <div>

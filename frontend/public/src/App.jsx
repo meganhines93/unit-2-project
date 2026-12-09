@@ -19,11 +19,14 @@ import ManageCafe from '../../admin/Cafe/ManageCafe';
 import AddEventForm from '../../admin/Events/AddEventForm';
 import AddCatForm from '../../admin/Cats/AddCatForm';
 import AddCafeItemForm from '../../admin/Cafe/AddCafeItemForm';
+import StaffHeader from '../../admin/StaffLayout/StaffHeader';
 
 function App() {
   const [isStaff, setIsStaff] = useState(false);
   if (isStaff) {
     return (
+      <>
+      <StaffHeader isStaff={isStaff} />
         <Routes>
             <Route path="/staff" element={<StaffHomePage exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/ManageCats" element={<ManageCats exitStaffView={() => setIsStaff(false)} />}/>
@@ -36,6 +39,7 @@ function App() {
             <Route path="/addCat" element={<AddCatForm exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/addCafeItem" element={<AddCafeItemForm exitStaffView={() => setIsStaff(false)} />}/>
         </Routes>
+        </>
     );
 }
   return (
