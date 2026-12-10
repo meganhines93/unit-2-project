@@ -1,13 +1,14 @@
-import { use, useState, useEffect } from "react";
+import { use, useState } from "react";
 import { useNavigate } from "react-router";
 import { DataContext } from '../../public/src/context/DataContext.jsx';
 import GoBack from '../../public/src/common/GoBack.jsx'
+import EditCafeItemForm from "./EditCafeItemForm.jsx";
 
 const ManageCafe = () => {
     const navigate = useNavigate();
-    const { allMenuItems, menuitemsError, fetchMenuItems } = use(DataContext);
+    const { allMenuItems, menuItemsError, fetchMenuItems } = use(DataContext);
     const [deleteMessage, setDeleteMessage] = useState('');
-    const [updateMessage, setUpdateMessage] = useState('');
+    const [editingMenuItem, setEditingMenuItem] = useState(null);
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');
@@ -23,7 +24,7 @@ const ManageCafe = () => {
 
     try {
         const response = await fetch(
-            `http://localhost:8080/api/menuItems/delete/${id}`,
+            `http://localhost:8080/api/menuitems/delete/${id}`,
             { method: 'DELETE' }
         );
 
@@ -39,31 +40,6 @@ const ManageCafe = () => {
             setDeleteMessage(message);
         }
     };
-
-    const updateMenuItem = async (id) => {
-    let message = '';
-    updateDeleteMessage('');
-
-    try {
-        const response = await fetch(
-            `http://localhost:8080/api/menuItems/update/${id}`,
-            { method: 'UPDATE' }
-        );
-
-        if (!response.ok) {
-            throw new Error(`Update failed with status ${response.status}`);
-        } else {
-            message = 'Menu item updated successfully.';
-        }
-        } catch (error) {
-            console.error(error.message);
-            message = 'Could not update the menu item. Please try again.';
-        } finally {
-            setDeleteMessage(message);
-        }
-    };
-
-
 
     return (
     
@@ -82,8 +58,19 @@ const ManageCafe = () => {
                         </button>
             </section>
             {deleteMessage && <p role="status">{deleteMessage}</p>}
-            {menuitemsError && <p>Could not load menu items.</p>}
+            {menuItemsError && <p>{menuItemsError}</p>}
             <section>
+                {editingMenuItem && (
+                    <EditCafeItemForm
+                    key ={editingMenuItem.id}
+                    menuItem={editingMenuItem}
+                    onCancel={() => setEditingMenuItem(null)}
+                    onSave={() => {
+                        setEditingMenuItem(null);
+                        fetchMenuItems;
+                    }}
+                    />
+                )}
                 <table className="staff-table">
                     <thead>
                         <th>Name</th>
@@ -102,7 +89,7 @@ const ManageCafe = () => {
                                 <td>{menuitems.price}</td>
                                 <td>{menuitems.available ? 'Yes' : 'No'}</td>
                                 <td>
-                                    <button type="button" onClick={() => editMenuItem(menuitems.id)}>
+                                    <button type="button" onClick={() => setEditingMenuItem(menuitems)}>
                                         Edit
                                     </button>
                                     <button type="button" onClick={() => deleteMenuItem(menuitems.id)}>
