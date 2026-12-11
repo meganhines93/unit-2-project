@@ -40,7 +40,7 @@ const AdoptionApplications = () => {
                                 <td>{adoptions.last_name}</td>
                                 <td>{adoptions.email}</td>
                                 <td>{adoptions.phone_number}</td>
-                                <td>{adoptions.cat}</td>
+                                <td>{adoptions.cat_id?.name}</td>
                                 <td>{adoptions.status}</td>
                             </tr>
                         ))}

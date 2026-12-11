@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import InputErrorMessage from "../../public/src/forms/input/InputErrorMessage";
 import Button from "../../public/src/forms/input/Button";
 import Spacer from "../../public/src/common/Spacer";
@@ -33,7 +33,8 @@ const StaffCafeItemForm = ({ onCafeItemAdded }) => {
     const [hasErrors, setHasErrors] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
     const navigate = useNavigate();
-
+    const { fetchMenuItems } = use(DataContext);
+    
     const isValid = () => {
         return (
             data.name.trim() !== '' &&
@@ -65,6 +66,7 @@ const StaffCafeItemForm = ({ onCafeItemAdded }) => {
             if (!response.ok) {
                 throw new Error(`Could not submit your new cafe menu item (${response.status}).`);
             } 
+            await fetchMenuItems();
             setData({...initialData});
             setShowSuccess(true);
         } catch (error) {

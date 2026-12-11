@@ -36,6 +36,7 @@ const ManageEvents = () => {
             console.error(error.message);
             message = 'Could not delete the event. Please try again.';
         } finally {
+            await fetchEvents();
             setDeleteMessage(message);
         }
     };
@@ -82,8 +83,8 @@ const ManageEvents = () => {
                                 <td>{events.category}</td>
                                 <td>
                                     <button type="button" onClick={() => deleteEvent(events.id)}>
-    Delete
-</button>
+                                        Delete
+                                    </button>
                                 </td>
                             </tr>
                         ))}

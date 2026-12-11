@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import InputErrorMessage from "../../public/src/forms/input/InputErrorMessage";
 import Button from "../../public/src/forms/input/Button";
 import Spacer from "../../public/src/common/Spacer";
@@ -37,6 +37,7 @@ const StaffEventForm = ({ onEventAdded }) => {
     const [hasErrors, setHasErrors] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
     const navigate = useNavigate();
+    const { fetchEvents } = use(DataContext);
 
     const isValid = () => {
         return (
@@ -71,6 +72,7 @@ const StaffEventForm = ({ onEventAdded }) => {
             if (!response.ok) {
                 throw new Error('Could not submit your event (${response.status}).');
             } 
+            await fetchEvents();
             setData({...initialData});
             setShowSuccess(true);
 

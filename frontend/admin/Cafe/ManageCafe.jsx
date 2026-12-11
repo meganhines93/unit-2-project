@@ -37,6 +37,7 @@ const ManageCafe = () => {
             console.error(error.message);
             message = 'Could not delete the menu item. Please try again.';
         } finally {
+            await fetchMenuItems();
             setDeleteMessage(message);
         }
     };
