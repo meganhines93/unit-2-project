@@ -1,13 +1,15 @@
-import { use, useContent } from 'react';
+import { use, useState } from 'react';
 import { useNavigate } from "react-router";
 import CatCard from '../../public/src/components/pages/Cards/CatCard.jsx';
 import Button from '../../public/src/forms/input/Button.jsx';
 import { DataContext } from '../../public/src/context/DataContext.jsx';
 import GoBack from '../../public/src/common/GoBack.jsx'
+import EditCatForm from './EditCatForm.jsx';
 
 const ManageCats = () => {
     const navigate = useNavigate();
-    const { allCats, catsError } = use(DataContext);
+    const { allCats, catsError, fetchCats } = use(DataContext);
+    const [editingCat, setEditingCat] = useState(null);
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');
@@ -16,6 +18,13 @@ const ManageCats = () => {
     const handleGotToAddCatForm = () => {
         navigate('/addCat');
     }
+
+    const deleteCat = async(id) => {
+        let message = '';
+        setDeleteMessage('');
+    }
+
+
 
 
     return (
@@ -34,13 +43,26 @@ const ManageCats = () => {
                     <h3>Add New Cat</h3>
                 </button>
             </section>
+            {catsError && <p>{catsError}</p>}
             <section>
+                {editingCat && (
+                <EditCatForm
+                    key={editingCat.id}
+                    cat={editingCat}
+                    onCancel={() => setEditingCat(null)}
+                    onSave={() => {
+                        setEditingCat(null);
+                        fetchCats();
+                    }}
+                />
+            )}
                 <table className="staff-table">
                     <thead>
                             <th>Name</th>
                             <th>Breed</th>
                             <th>Age</th>
                             <th>Availability</th>
+                            <th>Action</th>
                     </thead>
                     <tbody>
                         {allCats.map((cat) => (
@@ -49,6 +71,11 @@ const ManageCats = () => {
                                 <td>{cat.breed}</td>
                                 <td>{cat.age}</td>
                                 <td>{cat.available ? 'Yes' : 'No'}</td>
+                                <td>
+                                    <button type="button" onClick={() => setEditingCat(cat)}>
+                                        Edit
+                                    </button>
+                                </td>
                             </tr>
                         ))}
                     </tbody>
