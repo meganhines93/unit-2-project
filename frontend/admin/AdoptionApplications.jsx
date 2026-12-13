@@ -1,4 +1,4 @@
-import { use, useState, useEffect } from "react";
+import { use } from "react";
 import { useNavigate } from "react-router";
 import { DataContext } from '../public/src/context/DataContext.jsx';
 import GoBack from '../public/src/common/GoBack.jsx'
@@ -19,8 +19,8 @@ const AdoptionApplications = () => {
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}
                 />
-            <h1 className="adoption-application-header">Adoption Applications</h1>
-            <div className="adoption-application-subtitle">
+            <h1 className="staff-page-header">Adoption Applications</h1>
+            <div className="staff-page-subtitle">
             <p>Review, update, and take action on applications.</p>
             </div>
             <section>

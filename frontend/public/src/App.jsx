@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router';
+import { Routes, Route, useNavigate } from 'react-router';
 import Home from './components/pages/HomePage'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
@@ -22,11 +22,25 @@ import AddCafeItemForm from '../../admin/Cafe/AddCafeItemForm';
 import StaffHeader from '../../admin/StaffLayout/StaffHeader';
 
 function App() {
+
+  const navigate = useNavigate();
   const [isStaff, setIsStaff] = useState(false);
-  if (isStaff) {
+  const [showStaffView, setShowStaffView] = useState(false);
+
+  const goToPublicSite = () => {
+    setShowStaffView(false);
+    navigate('/');
+  };
+
+  const goToStaffDashboard = () => {
+    setShowStaffView(true);
+    navigate('/staff');
+  };
+
+  if (isStaff && showStaffView) {
     return (
       <>
-      <StaffHeader isStaff={isStaff} />
+      <StaffHeader isStaff={isStaff} goToPublicSite={goToPublicSite}/>
         <Routes>
             <Route path="/staff" element={<StaffHomePage exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/ManageCats" element={<ManageCats exitStaffView={() => setIsStaff(false)} />}/>
@@ -44,7 +58,19 @@ function App() {
 }
   return (
     <>
-    <Header/>    
+    <Header>{isStaff ? (
+        <button type="button" onClick={goToStaffDashboard}>
+          Return to Staff Dashboard
+        </button>
+      ) : (
+        <StaffLogin
+          enterStaffView={() => {
+            setIsStaff(true);
+            goToStaffDashboard();
+          }}
+        />
+      )}
+      </Header>    
       <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cats" element={<MeetTheCats />} />
@@ -59,15 +85,19 @@ function App() {
               </ErrorPage>
             } />
       </Routes>
-
     <Footer>
-            {isStaff ? (
-              <button type="button" onClick={() => setIsStaff(false)}>
-              Exit Staff View
-              </button>
-            ) : (
-              <StaffLogin enterStaffView={() => setIsStaff(true)} />
-          )}
+      {isStaff ? (
+        <button type="button" onClick={goToStaffDashboard}>
+          Return to Staff Dashboard
+        </button>
+      ) : (
+        <StaffLogin
+          enterStaffView={() => {
+            setIsStaff(true);
+            goToStaffDashboard();
+          }}
+        />
+      )}
     </Footer>
     </>
   );

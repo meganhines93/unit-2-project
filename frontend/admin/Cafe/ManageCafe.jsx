@@ -49,8 +49,8 @@ const ManageCafe = () => {
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}
                 />
-            <h1 className="volunteer-application-header">Manage Cafe</h1>
-            <div className="volunteer-application-subtitle">
+            <h1 className="staff-page-header">Manage Cafe</h1>
+            <div className="staff-page-subtitle">
             <p>View and manage upcoming cafe event reservations.</p>
             </div>
             <section>

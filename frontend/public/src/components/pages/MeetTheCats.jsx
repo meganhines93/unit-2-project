@@ -8,7 +8,7 @@ import { DataContext } from '../../context/DataContext.jsx';
 
 const MeetTheCats = () => {
     const navigate = useNavigate();
-    const { allCats, catsError } = use(DataContext);
+    const { allCats, catsError, fetchCats } = use(DataContext);
 
     const [ openForm, setOpenForm ] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
@@ -19,6 +19,10 @@ const MeetTheCats = () => {
 
     useEffect(() => {
         window.scrollTo(0,0);
+    }, []);
+
+    useEffect(() => {
+        fetchCats();
     }, []);
 
 

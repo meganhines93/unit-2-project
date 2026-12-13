@@ -1,5 +1,3 @@
-import { useState } from "react";
-import Button from '../public/src/forms/input/Button';
 import { useNavigate } from "react-router";
 
  
@@ -31,13 +29,11 @@ const handleGoToEventReservations = () =>{
 };
 
     return(
-            <main className='staff-home-page'>
-                <h1 className="staff-home-page-h1">Welcome to The Daily Purr Staff Dashboard</h1>
-
-                <section className='staff-home-section'>
+            <main className='staff-page'>
+                <section className='staff-page-subtitle'>
                     <img
                     className="staff-home-page-image"
-                    src=""
+                    src="https://ik.imagekit.io/bbk3azqkom/The%20Daily%20Purr%20caf%C3%A9%20dashboard.png"
                     alt="The Daily Purr Cat Cafe Lounge"
                     />
                     <div className="home-page-content">

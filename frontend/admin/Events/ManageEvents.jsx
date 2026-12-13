@@ -50,8 +50,8 @@ const ManageEvents = () => {
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}
                 />
-            <h1 className="manage-events-header">Manage Events</h1>
-            <div className="manage-events-subtitle">
+            <h1 className="staff-page-header">Manage Events</h1>
+            <div className="staff-page-subtitle">
             <p>Create, edit, and schedule cafe events.</p>
             </div>
             <section>

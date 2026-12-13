@@ -176,21 +176,24 @@
 .manage-cats-page,
 .manage-cafe-page,
 .adoption-application-page,
-.manage-events-page {
+.manage-events-page,
+.staff-page {
     background-color: #F7F2E9;
     padding: 30px 20px;
 }
 
 .meet-the-cats-header,
 .events-header,
-.menu-header {
+.menu-header,
+.staff-page-header {
     color: black;
     text-align: center;
 }
 
 .meet-the-cats-subtitle,
 .events-subtitle,
-.menu-subtitle {
+.menu-subtitle,
+.staff-page-subtitle {
     color: black;
     text-align: center;
 }
@@ -491,4 +494,24 @@ button:hover {
 .staff-table thead th {
     background-color: #39483a;
     color: white;
+}
+
+.staff-nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 230px);
+    justify-content: center;
+    gap: 24px;
+    margin: 30px auto;
+}
+
+.staff-nav-buttons button {
+    width: 100%;
+    height: 110px;
+}
+
+.staff-home-page-image {
+    width: 50%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 }

@@ -1,4 +1,4 @@
-import { use, useState, useEffect } from "react";
+import { use } from "react";
 import { useNavigate } from "react-router";
 import { DataContext } from '../public/src/context/DataContext.jsx';
 import GoBack from '../public/src/common/GoBack.jsx'
@@ -19,8 +19,8 @@ const EventReservations = () => {
                     text="Return Staff Home"
                     handleClick={handleGoToStaffHomePage}
                 />
-            <h1 className="volunteer-application-header">Event Reservations</h1>
-            <div className="volunteer-application-subtitle">
+            <h1 className="staff-page-header">Event Reservations</h1>
+            <div className="staff-page-subtitle">
             <p>View and manage upcoming cafe event reservations.</p>
             </div>
             <section>
