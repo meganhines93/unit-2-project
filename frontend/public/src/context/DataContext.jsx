@@ -6,13 +6,13 @@ export function DataContextProvider({ children }){
     const [allCats, setAllCats] = useState(null);
     const [catsError, setCatsError] = useState('');
 
-    const [allEvents, setAllEvents] = useState(null);
+    const [allEvents, setAllEvents] = useState();
     const [eventsError, setEventsError] = useState('');
 
     const [allMenuItems, setAllMenuItems] = useState([]);
     const [menuItemsError, setMenuItemsError] = useState('');
 
-    const [allAdoptions, setAllAdoptions] = useState(null);
+    const [allAdoptions, setAllAdoptions] = useState();
     const [adoptionsError, setAdoptionsError] = useState('');
 
     const [allVolunteers, setAllVolunteers] = useState(null);

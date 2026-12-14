@@ -1,6 +1,6 @@
 import NavMenu from './NavMenu';
 
-const Header = ({ children }) => {
+const Header = () => {
     return (
         <header className="header">
             <div className="header-content">

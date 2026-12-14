@@ -46,37 +46,25 @@ function App() {
   if (isStaff && showStaffView) {
     return (
       <>
-      <StaffHeader isStaff={isStaff} goToPublicSite={goToPublicSite} handleLogout={handleLogout}/>
+      <StaffHeader goToPublicSite={goToPublicSite} handleLogout={handleLogout}/>
         <Routes>
-            <Route path="/staff" element={<StaffHomePage exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/ManageCats" element={<ManageCats exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/AdoptionApplications" element={<AdoptionApplications exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/ManageEvents" element={<ManageEvents exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/VolunteerApplications" element={<VolunteerApplications exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/EventReservations" element={<EventReservations exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/ManageCafe" element={<ManageCafe exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/addEvent" element={<AddEventForm exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/addCat" element={<AddCatForm exitStaffView={() => setIsStaff(false)} />}/>
-            <Route path="/addCafeItem" element={<AddCafeItemForm exitStaffView={() => setIsStaff(false)} />}/>
+            <Route path="/staff" element={<StaffHomePage />}/>
+            <Route path="/ManageCats" element={<ManageCats />}/>
+            <Route path="/AdoptionApplications" element={<AdoptionApplications />}/>
+            <Route path="/ManageEvents" element={<ManageEvents />}/>
+            <Route path="/VolunteerApplications" element={<VolunteerApplications />}/>
+            <Route path="/EventReservations" element={<EventReservations />}/>
+            <Route path="/ManageCafe" element={<ManageCafe />}/>
+            <Route path="/addEvent" element={<AddEventForm />}/>
+            <Route path="/addCat" element={<AddCatForm />}/>
+            <Route path="/addCafeItem" element={<AddCafeItemForm />}/>
         </Routes>
         </>
     );
 }
   return (
     <>
-    <Header>{isStaff ? (
-        <button type="button" onClick={goToStaffDashboard}>
-          Return to Staff Dashboard
-        </button>
-      ) : (
-        <StaffLogin
-          enterStaffView={() => {
-            setIsStaff(true);
-            goToStaffDashboard();
-          }}
-        />
-      )}
-      </Header>    
+    <Header/>    
       <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cats" element={<MeetTheCats />} />
