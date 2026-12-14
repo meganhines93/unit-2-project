@@ -44,37 +44,37 @@ const handleGoToEventReservations = () =>{
                     <div>
                         <button onClick={handleGoToManageCats}>
                             <h3>Manage Cats</h3>
-                            <p>Update cat profiles, availability and cat notes.</p>
+                            <p>Add and edit cat profiles and update availability.</p>
                         </button>
                     </div>
                     <div>
                         <button onClick={handleGoToManageCafe}>
                             <h3>Manage Cafe Menu</h3>
-                            <p>Create, edit cat profiles, availability and cat notes.</p>
+                            <p>Add, edit, and delete café menu items.</p>
                         </button>
                     </div>
                     <div>
                         <button onClick={handleGoToManageEvents}>
                             <h3>Manage Events</h3>
-                            <p>Create, edit, and schedule cafe events.</p>
+                            <p>Add and delete upcoming café events.</p>
                         </button>
                     </div>
                     <div>
                         <button onClick={handleGoToAdoptionApplications}>
                             <h3>Adoption Applications</h3>
-                            <p>Review, update, and take action on applications.</p>
+                            <p>Review submitted adoption applications.</p>
                         </button>
                     </div>
                     <div>
                         <button onClick={handleGoToVolunteerApplications}>
                             <h3>Volunteer Applications</h3>
-                            <p>Review volunteer applications.</p>
+                            <p>Review submitted volunteer applications.</p>
                         </button>
                     </div>
                     <div>
                         <button onClick={handleGoToEventReservations}>
                             <h3>Event Reservations</h3>
-                            <p>View and manage upcoming cafe event reservations.</p>
+                            <p>View reservations for upcoming café events.</p>
                         </button>
                     </div>
                 </section>

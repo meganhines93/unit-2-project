@@ -33,7 +33,6 @@ const errorMessages = {
     good_withRequired: 'Good With is required',
     descriptionRequired: 'Description is required',
     imageURLRequired: 'Image is required',
-    availableRequired: 'Available is required.',
     genderRequired: 'Gender is required.',
     adoption_feeRequired: 'Adoption Fee is required',
     adoption_infoRequired: 'Adoption Info is required.',

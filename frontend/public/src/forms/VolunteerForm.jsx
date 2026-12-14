@@ -24,7 +24,6 @@ const errorMessages = {
     lastNameRequired: 'Last name is required',
     emailAddressRequired: 'Email is required.',
     phoneNumberRequired: 'Phone Number is required.',
-    numberOfGuestsRequired: 'At least 1 guest required.',
     streetAddressRequired: 'Street Address is required.',
     cityRequired: 'City is required.',
     stateRequired: 'State is required.',

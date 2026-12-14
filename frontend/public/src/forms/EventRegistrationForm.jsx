@@ -22,8 +22,8 @@ const errorMessages = {
     numberOfGuestsRequired: 'At least 1 guest required.'
 };
 
-const EventRegistrationForm = ({ event, registration, setRegistration, handleCloseForm, setShowSuccess }) => {
-    const [data, setData] = useState( registration || { ...initialData, eventId: event.id });
+const EventRegistrationForm = ({ event, handleCloseForm, setShowSuccess }) => {
+    const [data, setData] = useState({ ...initialData, eventId: event.id });
     const [hasErrors, setHasErrors] = useState(false);
     const [submitError, setSubmitError] = useState('');
 
@@ -189,10 +189,7 @@ const EventRegistrationForm = ({ event, registration, setRegistration, handleClo
                 <Button
                     id={`submit-event-${event.id}`}
                     type="submit"
-                    label={registration
-                            ? "Save Changes"
-                            : "Reserve"
-                            }
+                    label="Reserve"
                     classes="submit-register-button"
                 />
             </div>

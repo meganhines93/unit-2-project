@@ -68,7 +68,7 @@ const ManageCafe = () => {
                     onCancel={() => setEditingMenuItem(null)}
                     onSave={() => {
                         setEditingMenuItem(null);
-                        fetchMenuItems;
+                        fetchMenuItems();
                     }}
                     />
                 )}

@@ -140,13 +140,10 @@ export function DataContextProvider({ children }){
             fetchMenuItems,
             allAdoptions, 
             adoptionsError, 
-            fetchAdoptions,
             allVolunteers, 
             volunteersError, 
-            fetchVolunteers,
             allReservations, 
             reservationsError, 
-            fetchReservations
             }}>
             {children}
         </DataContext.Provider>

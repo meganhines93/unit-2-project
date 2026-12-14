@@ -76,9 +76,6 @@ const StaffEventForm = ({ onEventAdded }) => {
             setData({...initialData});
             setShowSuccess(true);
 
-            if (onEventAdded) {
-                onEventAdded();
-            }
         } catch (error) {
         setSubmitError(error.message);
     }
@@ -104,7 +101,6 @@ const StaffEventForm = ({ onEventAdded }) => {
             capacity: Number(data.capacity),
             price: data.price,
             imageURL: data.imageURL,
-            about_your_home: data.aboutYourHome,
         };
 
         saveNewEvent(eventData);

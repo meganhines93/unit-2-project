@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import InputErrorMessage from '../public/src/forms/input/InputErrorMessage';
 import Button from '../public/src/forms/input/Button';
 import FormItem from '../public/src/forms/input/FormItem';
@@ -27,8 +26,6 @@ const handleDataChange = domEvent => {
     }));
 };
 
-const navigate = useNavigate();
-
 const handleSubmit = domEvent => {
     domEvent.preventDefault();
     setSubmitError('');
@@ -49,7 +46,6 @@ const handleSubmit = domEvent => {
 
     enterStaffView();
     setData({...initialData});
-    navigate('/staff');
 };
 
 
