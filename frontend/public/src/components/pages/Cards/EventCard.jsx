@@ -7,7 +7,7 @@ import Spacer from '../../../common/Spacer.jsx';
 const EventCard = ({ event }) => {
     const [ openForm, setOpenForm ] = useState(false);
     const [showSuccess, setShowSuccess] = useState(false);
-    const [registration, setRegistration] = useState(null);
+
 
     const handleToggleForm = () => {
         setOpenForm(prevOpenForm => !prevOpenForm);
@@ -36,8 +36,6 @@ const EventCard = ({ event }) => {
                     <div className="registration-form-wrapper">
                         <EventRegistrationForm 
                             event={event} 
-                            registration={registration}
-                            setRegistration={setRegistration}
                             handleCloseForm={handleToggleForm} 
                             setShowSuccess={setShowSuccess}
                         />
@@ -47,15 +45,14 @@ const EventCard = ({ event }) => {
                         <Button
                             id={`register-event-${event.id}`}
                             type="button"
-                            label={registration ? "Edit Registration" : "Register"}
+                            label="Register"
                             handleClick={handleToggleForm}
                         />
                     </div>
                 )}
                 {showSuccess && (
-                    <p className="success-message">{registration
-                        ? "Registration submitted successfully!"
-                        : "Registration submitted successfully!"}
+                    <p className="success-message">
+                        Registration submitted successfully!
                     </p>
                         
                 )}

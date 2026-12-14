@@ -1,7 +1,6 @@
 package com.dailypurr.daily_purr_api.controllers;
 
 import com.dailypurr.daily_purr_api.dto.MenuItemDTO;
-import com.dailypurr.daily_purr_api.models.Cat;
 import com.dailypurr.daily_purr_api.models.MenuItems;
 import com.dailypurr.daily_purr_api.repositories.MenuItemsRepository;
 import jakarta.validation.Valid;

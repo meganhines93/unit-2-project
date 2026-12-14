@@ -5,7 +5,7 @@ import GoBack from '../public/src/common/GoBack.jsx'
 
 const AdoptionApplications = () => {
     const navigate = useNavigate();
-    const { allAdoptions, setAllAdoptions } = use(DataContext);
+    const { allAdoptions, adoptionsError } = use(DataContext);
 
     const handleGoToStaffHomePage = () => {
         navigate('/staff');

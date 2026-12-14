@@ -26,17 +26,6 @@ public class EventController {
         return new ResponseEntity<>(allEvents, HttpStatus.OK);
     }
 
-    @GetMapping(value = "/details/{eventId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> getEventById(@PathVariable int eventId) throws NoResourceFoundException {
-        Event event = eventRepository.findById(eventId).orElse(null);
-        if (event == null) {
-            String path = "/api/event/details" + eventId;
-            throw new NoResourceFoundException(HttpMethod.GET, path, path);
-        } else {
-            return new ResponseEntity<>(event, HttpStatus.OK);
-        }
-    }
-
     @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewEvent(@Valid @RequestBody EventDTO eventData) {
         Event event = new Event(
