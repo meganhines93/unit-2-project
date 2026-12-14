@@ -1,20 +1,5 @@
-import { useState } from "react";
-
 const Footer = ( {children} ) => {
-    const [email, setEmail] = useState('');
-    const [showSuccess, setShowSuccess] = useState(false);
-
-    const handleSubmit = (event) => {
-        event.preventDefault();
-
-        setEmail('');
-        setShowSuccess(true);
-
-        setTimeout(() => {
-            setShowSuccess(false);
-        }, 3000)
-    };
-
+  
     return(
         <footer className='footer'>
             <section className='hours-of-operation'>

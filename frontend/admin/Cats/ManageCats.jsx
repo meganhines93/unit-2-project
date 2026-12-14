@@ -1,7 +1,5 @@
 import { use, useState } from 'react';
 import { useNavigate } from "react-router";
-import CatCard from '../../public/src/components/pages/Cards/CatCard.jsx';
-import Button from '../../public/src/forms/input/Button.jsx';
 import { DataContext } from '../../public/src/context/DataContext.jsx';
 import GoBack from '../../public/src/common/GoBack.jsx'
 import EditCatForm from './EditCatForm.jsx';
@@ -18,14 +16,6 @@ const ManageCats = () => {
     const handleGotToAddCatForm = () => {
         navigate('/addCat');
     }
-
-    const deleteCat = async(id) => {
-        let message = '';
-        setDeleteMessage('');
-    }
-
-
-
 
     return (
     

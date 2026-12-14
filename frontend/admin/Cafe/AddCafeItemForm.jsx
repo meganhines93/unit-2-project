@@ -101,30 +101,6 @@ const StaffCafeItemForm = ({ onCafeItemAdded }) => {
         navigate('/ManageCafe');
     };
 
-    const handleGoodWithChange = (domEvent) => {
-        const { id, value, type, checked } = domEvent.target;
-         if (type === "checkbox") {
-            if (checked) {
-                setData((prevData) => ({
-                    ...prevData,
-                    good_with: [...prevData.good_with, value],
-                }));
-            } else {
-                setData((prevData) => ({
-                    ...prevData,
-                    good_with: prevData.good_with.filter(
-                        (option) => option !== value
-                    ),
-                }));
-            }
-        } else {
-            setData((prevData) => ({
-                ...prevData,
-                [id]: value,
-            }));
-        }
-    };
-
     return (
         <>
         <GoBack

@@ -4,9 +4,7 @@ import Button from "../../public/src/forms/input/Button";
 import Spacer from "../../public/src/common/Spacer";
 import FormItem from "../../public/src/forms/input/FormItem";
 import Input from "../../public/src/forms/input/Input";
-import { DataContext } from "../../public/src/context/DataContext.jsx";
-import GoBack from '../../public/src/common/GoBack.jsx';
-import { useNavigate } from "react-router";
+
 
 
 const errorMessages = {
@@ -28,8 +26,8 @@ const errorMessages = {
             available: menuItem.available ? '1' : '0',
         });
     
-            const [submitError, setSubmitError] = useState('');
-            const [hasErrors, setHasErrors] = useState(false);
+    const [submitError, setSubmitError] = useState('');
+    const [hasErrors, setHasErrors] = useState(false);
 
 
     const isValid = () => {

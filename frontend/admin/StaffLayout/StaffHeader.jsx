@@ -1,9 +1,3 @@
-import { Link } from 'react-router';
-
- const handleGoToHomePage = () => {
-        navigate('/');
-    }
-
 const StaffHeader = ({ goToPublicSite }) => {
     return (
         <header className="header">
