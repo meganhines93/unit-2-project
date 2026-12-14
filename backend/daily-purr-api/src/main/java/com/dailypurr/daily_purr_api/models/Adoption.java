@@ -1,6 +1,5 @@
 package com.dailypurr.daily_purr_api.models;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.Objects;
