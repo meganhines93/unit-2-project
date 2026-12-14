@@ -34,6 +34,7 @@ public class AdoptionController {
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewAdoption(@Valid @RequestBody AdoptionDTO adoptionData) {
+        // Find the cat selected on the adoption application
         Cat cat = catRepository.findById(adoptionData.getCatId()).orElse(null);
                 Adoption adoption = new Adoption(
                 adoptionData.getFirst_name(),

@@ -27,6 +27,8 @@ const CafeMenu = () => {
         if(allMenuItems === null) {
             return <p>Loading menu items...</p>
         }
+        
+        // Filter menu items by the selected category
         const filteredMenu = allMenuItems.filter(
         item => item.category === selectedCategory
     );

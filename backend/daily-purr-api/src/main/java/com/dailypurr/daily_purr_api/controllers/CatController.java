@@ -45,6 +45,7 @@ public class CatController {
 
     @PutMapping("/update/{catId}")
     public ResponseEntity<?> updateCat(@PathVariable int catId, @Valid @RequestBody CatDTO catData) {
+        // Find the existing cat before updating its information
         Cat cat = catRepository.findById(catId).orElse(null);
         if (cat == null) {
             return new ResponseEntity<>("Cat not found", HttpStatus.NOT_FOUND);

@@ -37,10 +37,16 @@ function App() {
     navigate('/staff');
   };
 
+  const handleLogout = () => {
+      setIsStaff(false);
+      setShowStaffView(false);
+      navigate('/');
+  };
+
   if (isStaff && showStaffView) {
     return (
       <>
-      <StaffHeader isStaff={isStaff} goToPublicSite={goToPublicSite}/>
+      <StaffHeader isStaff={isStaff} goToPublicSite={goToPublicSite} handleLogout={handleLogout}/>
         <Routes>
             <Route path="/staff" element={<StaffHomePage exitStaffView={() => setIsStaff(false)} />}/>
             <Route path="/ManageCats" element={<ManageCats exitStaffView={() => setIsStaff(false)} />}/>

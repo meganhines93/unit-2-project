@@ -117,7 +117,8 @@ export function DataContextProvider({ children }){
             setReservationsError(error.message);
         }
     }
-
+    
+    // Load all data when the application starts
     useEffect(() =>{
         fetchCats();
         fetchEvents();

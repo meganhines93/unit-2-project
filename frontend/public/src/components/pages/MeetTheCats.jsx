@@ -44,6 +44,8 @@ const MeetTheCats = () => {
     if (allCats === null){
         return<p>Loading cats...</p>
     } 
+    
+    // Only show cats available for adoption
     const availableCats = allCats.filter(cat => cat.available)
 
     const catsJSX = availableCats.map(cat => {

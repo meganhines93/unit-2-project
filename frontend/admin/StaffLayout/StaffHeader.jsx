@@ -1,4 +1,4 @@
-const StaffHeader = ({ goToPublicSite }) => {
+const StaffHeader = ({ goToPublicSite, handleLogout }) => {
     return (
         <header className="header">
             <div className="header-content">
@@ -9,6 +9,10 @@ const StaffHeader = ({ goToPublicSite }) => {
                 />
                 <button type="button" onClick={goToPublicSite}>
                     View Public Site
+                </button>
+
+                <button type="button" onClick={handleLogout}>
+                    Log Out
                 </button>
             </div>
         </header>
