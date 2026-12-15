@@ -88,7 +88,7 @@ const ManageCafe = () => {
                                 <td>{menuitems.category}</td>
                                 <td>{menuitems.description}</td>
                                 <td>{menuitems.price}</td>
-                                <td>{menuitems.available ? 'Yes' : 'No'}</td>
+                                <td>{menuitems.available === '1' || menuitems.available === 'true' ? 'Yes' : 'No'}</td>
                                 <td>
                                     <button type="button" onClick={() => setEditingMenuItem(menuitems)}>
                                         Edit

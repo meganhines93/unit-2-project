@@ -48,8 +48,11 @@ public class MenuItemController {
             return new ResponseEntity<>("Menu item not found", HttpStatus.NOT_FOUND);
         }
         menuItem.setName(menuItemData.getName());
+        menuItem.setCategory(menuItemData.getCategory());
         menuItem.setDescription(menuItemData.getDescription());
         menuItem.setPrice(menuItemData.getPrice());
+        menuItem.setImageURL(menuItemData.getImageURL());
+        menuItem.setAvailable(menuItemData.getAvailable());
         menuItemsRepository.save(menuItem);
         return new ResponseEntity<>(menuItem, HttpStatus.OK);
     }
