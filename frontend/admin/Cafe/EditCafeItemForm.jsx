@@ -23,7 +23,7 @@ const errorMessages = {
             description: menuItem.description,
             price: menuItem.price,
             imageURL: menuItem.imageURL,
-            available: menuItem.available ? '1' : '0',
+            available: menuItem.available === '1' || menuItem.available === 'true' ? '1' : '0',
         });
     
     const [submitError, setSubmitError] = useState('');
@@ -84,7 +84,7 @@ const errorMessages = {
             description: data.description,
             price: data.price,
             imageURL: data.imageURL,
-            available: data.available === '1',
+            available: data.available,
         };
     
         saveCafeItemChanges(cafeItemData);
